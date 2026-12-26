@@ -1,6 +1,6 @@
 import React from 'react';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
-import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Globe, ArrowRight, Scissors } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Instagram, MessageCircle, Globe, ArrowRight, Scissors } from 'lucide-react';
 import AasthaLogo from './AasthaLogo';
 import MagneticButton from './MagneticButton';
 import { SALON_INFO } from '../data/salonInfo';
@@ -90,7 +90,7 @@ export default function Footer({ onOpenBooking }) {
               <div className="flex items-center gap-2.5">
                 {[
                   { href: SALON_INFO.instagramUrl, Icon: Instagram, label: 'Instagram' },
-                  { href: SALON_INFO.facebookUrl, Icon: Facebook, label: 'Facebook' },
+                  { href: `https://wa.me/${SALON_INFO.whatsappNumber}`, Icon: MessageCircle, label: 'WhatsApp' },
                   { href: SALON_INFO.beaconsUrl, Icon: Globe, label: 'Beacons Link Hub' },
                 ].map(({ href, Icon, label }) => (
                   <a

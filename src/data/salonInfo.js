@@ -18,7 +18,6 @@ export const SALON_INFO = {
   instagramHandle: '@asthaunisexsalon',
   instagramUrl: 'https://www.instagram.com/asthaunisexsalon/',
   beaconsUrl: 'https://beacons.ai/asthasalon',
-  facebookUrl: 'https://www.facebook.com/',
   address: {
     line1: 'Shop No. 9, Ground Floor, Shangrila Arcade',
     line2: '100 Feet Anand Nagar Rd, near Shyamal Cross Road',

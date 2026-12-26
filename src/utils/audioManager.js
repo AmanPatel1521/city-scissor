@@ -20,13 +20,11 @@ class SalonAudioManager {
         }
       };
 
-      // One-time unlock on first real user gesture
+      // One-time unlock on first real user gesture (respects browser autoplay policy)
       const events = ['mousedown', 'pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel'];
       events.forEach(evt => {
         window.addEventListener(evt, handleInitialUnlock, { passive: true, capture: true, once: true });
       });
-
-      window.addEventListener('load', handleInitialUnlock, { once: true });
     }
   }
 

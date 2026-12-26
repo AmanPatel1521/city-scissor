@@ -17,7 +17,7 @@ import { audioManager } from '../utils/audioManager';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { useTilt3D } from '../hooks/useTilt3D';
 
-function ProductCard({ product, onReserveProduct }) {
+function ProductCard({ product, isHeld, onReserveProduct }) {
   const tilt = useTilt3D(5);
   return (
     <div
@@ -51,10 +51,15 @@ function ProductCard({ product, onReserveProduct }) {
 
         <button
           onClick={() => onReserveProduct(product)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#F4E295] hover:bg-[#D4AF37] hover:text-[#060808] transition-all cursor-pointer"
+          aria-pressed={isHeld}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+            isHeld
+              ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
+              : 'border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#F4E295] hover:bg-[#D4AF37] hover:text-[#060808]'
+          }`}
         >
-          <ShoppingBag className="w-3 h-3" />
-          <span>Hold</span>
+          {isHeld ? <Check className="w-3 h-3 stroke-[3]" /> : <ShoppingBag className="w-3 h-3" />}
+          <span>{isHeld ? 'Held' : 'Hold'}</span>
         </button>
       </div>
     </div>
@@ -298,6 +303,7 @@ export default function ApothecaryShelf() {
               <div key={product.id} className="relative">
                 <ProductCard
                   product={product}
+                  isHeld={heldIds.includes(product.id)}
                   onReserveProduct={handleToggleHold}
                 />
                 {heldIds.includes(product.id) && (

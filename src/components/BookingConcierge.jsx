@@ -65,9 +65,11 @@ export default function BookingConcierge({
   const [formError, setFormError] = useState('');
   const [bookingPassCode, setBookingPassCode] = useState('');
 
-  // Sync preselected values whenever modal opens
+  // Sync preselected values and reset flow whenever modal opens
   useEffect(() => {
     if (isOpen) {
+      setStep(1);
+      setBookingPassCode('');
       if (preselectedServiceId && servicesData.some((s) => s.id === preselectedServiceId)) {
         setSelectedServices([preselectedServiceId]);
       }
@@ -111,14 +113,33 @@ export default function BookingConcierge({
 
   const handleDownloadCalendar = () => {
     audioManager.playClick();
+    const matchedDay = upcomingDays.find((d) => d.full === selectedDate) || upcomingDays[1];
+    const startDt = new Date(matchedDay.isoDate);
+    const match = selectedTime.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (match) {
+      let hour = parseInt(match[1], 10);
+      const minute = parseInt(match[2], 10);
+      const ampm = match[3].toUpperCase();
+      if (ampm === 'PM' && hour !== 12) hour += 12;
+      if (ampm === 'AM' && hour === 12) hour = 0;
+      startDt.setHours(hour, minute, 0, 0);
+    }
+    const endDt = new Date(startDt.getTime() + 60 * 60 * 1000);
+    const fmt = (d) =>
+      `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Aastha Unisex Salon//Shyamal Ahmedabad//EN
 BEGIN:VEVENT
+UID:${bookingPassCode}@asthasalon.in
+DTSTAMP:${fmt(new Date())}
+DTSTART:${fmt(startDt)}
+DTEND:${fmt(endDt)}
 SUMMARY:Appointment at Aastha Salon (Shangrila Arcade)
 DESCRIPTION:Rituals: ${chosenServices.map((s) => s.title).join(', ')}. Artist: ${
       chosenStylistObj ? chosenStylistObj.name : 'First Available Artist'
-    }. Schedule: ${selectedDate} at ${selectedTime}. Ref: ${bookingPassCode}
+    }. Ref: ${bookingPassCode}
 LOCATION:${SALON_INFO.address.line1}, ${SALON_INFO.address.line2}, ${SALON_INFO.address.locality}
 STATUS:CONFIRMED
 END:VEVENT
