@@ -10,7 +10,7 @@ A bespoke, interactive editorial web experience crafted for **Aastha Unisex Salo
 
 Inspired by Aastha Salon's real **black-framed arched doorway**, **deep emerald-teal sanctuary walls**, **warm antique gold accents**, and **illuminated retail apothecary shelf**:
 
-- **Instant Pre-Rendered Curtain & 3D WebGL Entrance:** Frame-1 HTML pre-rendered Ahmedabad skyline curtain with dynamic-imported Three.js floating shears, comb, clip, straight razor, and emerald-gold studio dust.
+- **Instant Hero Landing:** Drops visitors straight into the arched emerald-gold sanctuary hero with live IST status and verified Google/Justdial rating badges.
 - **Scrollytelling — "Four Acts of a Glow-Up":** Sticky morphing archway stage on desktop (and fast interactive switcher on mobile) stepping through Diagnosis, Architectural Cut, Blonde/Balayage/Bluetox Alchemy, and Homecare Finish.
 - **Illuminated Retail Apothecary & Ritual Finder:** Authentic catalog of Aastha Salon's stocked formulas (Olaplex, Biotop, Nashi Argan, L’Oréal Professionnel, Schwarzkopf OSiS+, Skeyndor & Jeannot) with live search, category filtering, 1-click Homecare Trio recommendations, and WhatsApp pickup reservations.
 - **3D Tilt & Cursor-Tracking Spotlight Cards:** Desktop pointer-tracking emerald-gold glow cards and molten-gold hairline scroll progress indicator (auto-disabled on touch and reduced-motion devices).

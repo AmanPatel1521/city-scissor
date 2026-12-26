@@ -12,7 +12,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
           animations: ['gsap', '@gsap/react', 'animejs'],
           vendor: ['react', 'react-dom', 'lucide-react'],
         }
