@@ -1,195 +1,111 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Clock, ChevronRight, Star, Sparkles } from 'lucide-react';
+import { Clock, ChevronRight, Star, Sparkles, ShieldCheck } from 'lucide-react';
+import { serviceCategories, servicesData } from '../data/servicesData';
 import { audioManager } from '../utils/audioManager';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
+import { useTilt3D } from '../hooks/useTilt3D';
 import { animate, stagger } from 'animejs';
 
-const CATEGORIES = [
-  { id: 'all',   label: 'All Services'         },
-  { id: 'hair',  label: 'Hair Couture'          },
-  { id: 'color', label: 'Color & Highlights'    },
-  { id: 'skin',  label: 'Skin & Facial Rituals' },
-  { id: 'vip',   label: 'VIP Packages'          },
-];
-
-const SERVICES = [
-  {
-    id: 'hc-master-sculpt', category: 'hair',
-    title: 'Director Hair Sculpt & Wash',
-    subtitle: 'Precision shears tailored to facial bone structure & hair density',
-    price: 1800, duration: '60 min', gender: 'Unisex', badge: 'Signature', featured: true,
-    includes: ['Scalp analysis', 'Aromatherapy wash', 'Custom blow dry', 'Styling consultation'],
-  },
-  {
-    id: 'hc-balayage-alchemy', category: 'color',
-    title: 'French Balayage & Gloss Melting',
-    subtitle: "Freehand bespoke light placement with L'Oréal Professionnel & Olaplex",
-    price: 6500, duration: '180 min', gender: 'Unisex', badge: 'Atelier Fav', featured: false,
-    includes: ['Bond multiplying treatment', 'Custom gloss tone', 'Hydra-boost mask', 'Precision blow dry'],
-  },
-  {
-    id: 'hc-botox-therapy', category: 'hair',
-    title: 'Cysteine / Hair Botox Restorative',
-    subtitle: 'Intensive keratin protein infusion for mirror-glass shine & frizz elimination',
-    price: 5200, duration: '120 min', gender: 'Unisex', badge: 'Restorative', featured: false,
-    includes: ['Deep clarifying prep', 'Nano-mist penetration', 'Infrared sealing', 'Homecare regime plan'],
-  },
-  {
-    id: 'sk-hydra-facial', category: 'skin',
-    title: 'Diamond Glow Hydra-Dermal Infusion',
-    subtitle: 'Non-invasive vortex exfoliation with deep peptide hydration',
-    price: 3500, duration: '75 min', gender: 'Unisex', badge: 'Radiance', featured: false,
-    includes: ['Vortex suction extractions', 'Hyaluronic booster serum', 'Cold hammer therapy', 'LED light therapy'],
-  },
-  {
-    id: 'vip-groom-couture', category: 'vip',
-    title: 'The Ambawadi Royal Groom Suite',
-    subtitle: 'Complete head-to-toe bespoke transformation in a private luxury suite',
-    price: 8500, duration: '210 min', gender: 'Men', badge: 'VIP Suite', featured: true,
-    includes: ['Director hair sculpt', 'Royal hot towel shave', 'Diamond Hydra-facial', 'Hand & foot reflexology spa'],
-  },
-  {
-    id: 'vip-bridal-glam', category: 'vip',
-    title: 'Haute Bridal & Red Carpet Suite',
-    subtitle: 'Comprehensive bridal glam, hair architecture & full glow transformation',
-    price: 12500, duration: '240 min', gender: 'Women', badge: 'Master Suite', featured: false,
-    includes: ['Bridal hair architecture', 'HD airbrush makeup', 'Full body de-tan ritual', 'Luxury mani-pedi spa'],
-  },
-];
-
 function ServiceCard({ service, cardRef, onSelectService, onOpenBooking }) {
+  const tilt = useTilt3D(4);
   return (
     <div
       ref={cardRef}
       className="service-card-wrapper h-full flex flex-col will-change-transform"
-      style={{ opacity: 0 }}
     >
       <div
-        className="group flex flex-col flex-1 h-full min-h-[400px] sm:min-h-[460px] rounded-2xl overflow-hidden transition-all duration-300 relative"
-        style={service.featured
-          ? { background: '#0f0f17', border: '1px solid rgba(212,175,55,0.28)', boxShadow: '0 0 25px rgba(212,175,55,0.06)' }
-          : { background: '#0c0c13', border: '1px solid rgba(255,255,255,0.07)' }
+        {...tilt}
+        className="spotlight-card group flex flex-col flex-1 h-full rounded-2xl overflow-hidden relative"
+        style={
+          service.featured
+            ? {
+                background: 'linear-gradient(145deg, #0f1e1c 0%, #090e0d 100%)',
+                border: '1px solid rgba(212,175,55,0.34)',
+                boxShadow: '0 0 28px rgba(15,58,52,0.25)',
+              }
+            : {
+                background: '#0a1110',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }
         }
-        onMouseEnter={e => {
-          e.currentTarget.style.borderColor = 'rgba(212,175,55,0.45)';
-          e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.6)';
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.borderColor = service.featured ? 'rgba(212,175,55,0.28)' : 'rgba(255,255,255,0.07)';
-          e.currentTarget.style.boxShadow = service.featured ? '0 0 25px rgba(212,175,55,0.06)' : 'none';
-        }}
       >
-        {/* Uniform Top Header Bar for consistent height across all cards */}
+        {/* Top Bar */}
         <div
-          className="flex items-center justify-between px-4 sm:px-6 py-2.5 border-b shrink-0"
-          style={service.featured
-            ? { background: 'rgba(212,175,55,0.08)', borderColor: 'rgba(212,175,55,0.18)' }
-            : { background: 'rgba(255,255,255,0.015)', borderColor: 'rgba(255,255,255,0.04)' }
+          className="relative z-10 flex items-center justify-between px-4 sm:px-6 py-2.5 border-b shrink-0"
+          style={
+            service.featured
+              ? { background: 'rgba(212,175,55,0.08)', borderColor: 'rgba(212,175,55,0.2)' }
+              : { background: 'rgba(255,255,255,0.02)', borderColor: 'rgba(255,255,255,0.05)' }
           }
         >
           {service.featured ? (
             <div className="flex items-center gap-2">
               <Star className="w-2.5 h-2.5 fill-[#D4AF37] text-[#D4AF37]" />
-              <span className="text-[10px] uppercase tracking-[0.25em] font-mono font-bold text-[#D4AF37]">
-                Most Requested
+              <span className="text-[10px] uppercase tracking-[0.22em] font-mono font-bold text-[#F4E295]">
+                Signature Pick
               </span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 opacity-50">
-              <Sparkles className="w-2.5 h-2.5 text-[#9C9EA9]" />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-[#9C9EA9]">
-                Bespoke Atelier
+            <div className="flex items-center gap-2 opacity-70">
+              <Sparkles className="w-2.5 h-2.5 text-[#9CE2D5]" />
+              <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-[#A6B0AC]">
+                Studio Ritual
               </span>
             </div>
           )}
-          <span
-            className="px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase whitespace-nowrap"
-            style={{
-              background: 'rgba(212,175,55,0.1)',
-              border: '1px solid rgba(212,175,55,0.22)',
-              color: '#F4E295',
-            }}
-          >
+          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase whitespace-nowrap bg-[#D4AF37]/12 border border-[#D4AF37]/28 text-[#F4E295]">
             {service.badge}
           </span>
         </div>
 
-        <div className="flex flex-col flex-1 p-5 sm:p-8">
-          {/* Meta chips */}
+        <div className="relative z-10 flex flex-col flex-1 p-5 sm:p-7">
           <div className="flex items-center gap-2 mb-4">
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono"
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#9C9EA9',
-              }}
-            >
-              <Clock className="w-2.5 h-2.5" style={{ color: '#D4AF37' }} />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono bg-white/5 border border-white/10 text-[#CBD4D0]">
+              <Clock className="w-2.5 h-2.5 text-[#D4AF37]" />
               {service.duration}
             </span>
-            <span
-              className="px-3 py-1 rounded-full text-[10px] font-mono uppercase"
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                color: '#9C9EA9',
-              }}
-            >
+            <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-[#0f3a34]/35 border border-[#9CE2D5]/20 text-[#9CE2D5]">
               {service.gender}
             </span>
           </div>
 
-          {/* Title */}
-          <h3
-            className="font-cinzel font-bold text-white mb-2 leading-snug group-hover:text-[#F4E295] transition-colors duration-200"
-            style={{ fontSize: '18px' }}
-          >
+          <h3 className="font-cinzel text-lg sm:text-xl font-bold text-white mb-2 leading-snug group-hover:text-[#F4E295] transition-colors">
             {service.title}
           </h3>
 
-          {/* Subtitle with guaranteed minimum height so 1-line and 2-line subtitles take identical vertical space */}
-          <p
-            className="text-[13px] leading-relaxed mb-6 min-h-[42px] flex items-start"
-            style={{ color: '#8a8c98' }}
-          >
+          <p className="text-[13px] leading-relaxed mb-5 text-[#A6B0AC] min-h-[42px]">
             {service.subtitle}
           </p>
 
-          {/* Includes list expands with flex-1 to equalize cards */}
-          <ul className="space-y-2 mb-6 flex-1 flex flex-col justify-start">
+          <ul className="space-y-2 mb-6 flex-1">
             {service.includes.map((item, i) => (
-              <li key={i} className="flex items-center gap-2.5 text-[12px]" style={{ color: '#9C9EA9' }}>
-                <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#D4AF37' }} />
+              <li key={i} className="flex items-start gap-2.5 text-[12px] text-[#BFC8C4]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0 mt-1.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          {/* Price + CTA aligned to exact identical bottom baseline */}
-          <div
-            className="mt-auto pt-4 flex items-center justify-between gap-3"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-          >
+          <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-white/8">
             <div>
-              <p className="text-[8px] uppercase font-mono tracking-widest mb-0.5" style={{ color: '#4a4c5a' }}>
-                Investment
+              <p className="text-[9px] uppercase font-mono tracking-widest text-[#778580] mb-0.5">
+                {service.priceNote}
               </p>
-              <p className="font-cinzel font-bold text-white leading-none" style={{ fontSize: '22px' }}>
-                &#x20B9;{service.price.toLocaleString('en-IN')}
+              <p className="font-cinzel text-xl sm:text-2xl font-bold text-white leading-none">
+                ₹{service.price.toLocaleString('en-IN')}
+                <span className="text-xs font-sans font-normal text-[#A6B0AC] ml-1">+</span>
               </p>
             </div>
             <button
               onClick={() => {
-                audioManager.playClick();
+                audioManager.playScissorSnip();
                 onSelectService?.(service.id);
                 onOpenBooking?.(service.id);
               }}
-              className="btn-gold flex-shrink-0 flex items-center gap-1.5 rounded-full font-bold uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform"
-              style={{ padding: '8px 18px', fontSize: '10px' }}
+              className="btn-gold shrink-0 flex items-center gap-1.5 rounded-full font-bold uppercase tracking-wider px-5 py-2.5 text-[10.5px]"
             >
               <span>Reserve</span>
-              <ChevronRight className="w-3 h-3" />
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -198,7 +114,7 @@ function ServiceCard({ service, cardRef, onSelectService, onOpenBooking }) {
   );
 }
 
-export default function ServicesAtelier({ onSelectService, selectedServiceIds = [], onOpenBooking }) {
+export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const headerRef = useGSAPReveal('up', 0);
   const gridRef = useRef(null);
@@ -211,101 +127,92 @@ export default function ServicesAtelier({ onSelectService, selectedServiceIds = 
     }
   };
 
-  const filtered = activeCategory === 'all'
-    ? SERVICES
-    : SERVICES.filter(s => s.category === activeCategory);
+  const filtered =
+    activeCategory === 'all'
+      ? servicesData
+      : servicesData.filter((s) => s.category === activeCategory);
 
-  // Scroll-triggered staggered reveal animation with Anime.js (from animation_generator.py)
   useEffect(() => {
     const cards = cardRefs.current;
-    if (!cards || cards.length === 0) return;
-
-    // Reset initial state for smooth entrance
-    cards.forEach(card => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(55px) scale(0.97)';
-    });
-
-    let hasTriggered = false;
-
-    const runAnimeStagger = () => {
-      animate(cards, {
-        translateY: [55, 0],
-        opacity: [0, 1],
-        scale: [0.97, 1],
-        delay: stagger(90, { start: 50 }),
-        ease: 'outExpo',
-        duration: 800,
+    if (!cards.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cards.forEach((c) => {
+        c.style.opacity = '1';
+        c.style.transform = 'none';
       });
-    };
-
-    // Scroll trigger via IntersectionObserver
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasTriggered) {
-          hasTriggered = true;
-          runAnimeStagger();
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
-
-    if (gridRef.current) {
-      observer.observe(gridRef.current);
+      return;
     }
 
-    // Scroll progress listener pattern from animation_generator.py
-    const handleScroll = () => {
-      if (!gridRef.current) return;
-      const rect = gridRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      
-      // If user scrolls past and observer hasn't fired yet
-      if (rect.top < windowHeight * 0.85 && !hasTriggered) {
-        hasTriggered = true;
-        runAnimeStagger();
-      }
-    };
+    cards.forEach((card) => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    });
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
-    };
+    try {
+      animate(cards, {
+        translateY: [28, 0],
+        opacity: [0.25, 1],
+        scale: [0.98, 1],
+        delay: stagger(55, { start: 20 }),
+        ease: 'outExpo',
+        duration: 550,
+      });
+    } catch {}
   }, [activeCategory, filtered.length]);
 
   return (
-    <section id="services" className="w-full py-16 sm:py-24 lg:py-32 px-4 sm:px-10 lg:px-16" style={{ background: '#08080c', borderTop: '1px solid rgba(212,175,55,0.12)' }}>
+    <section
+      id="services"
+      className="w-full py-16 sm:py-24 lg:py-32 px-4 sm:px-10 lg:px-16"
+      style={{
+        background: '#060a09',
+        borderTop: '1px solid rgba(212,175,55,0.14)',
+      }}
+    >
       <div className="max-w-7xl mx-auto">
-
         {/* Header */}
-        <div ref={headerRef} className="reveal flex flex-col items-center text-center mb-10 sm:mb-16">
-          <p className="text-[10px] uppercase tracking-[0.35em] sm:tracking-[0.4em] font-mono font-semibold mb-2.5 sm:mb-3" style={{ color: '#D4AF37' }}>
-            Bespoke Grooming &amp; Hair Architecture
+        <div ref={headerRef} className="flex flex-col items-center text-center mb-8 sm:mb-12">
+          <p className="text-[10px] uppercase tracking-[0.35em] font-mono font-semibold text-[#D4AF37] mb-3">
+            Everything Under One Roof
           </p>
-          <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-[44px] font-bold text-white mb-3">
-            Services <span className="gold-gradient-text">Atelier</span>
+          <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-[46px] font-bold text-white mb-3">
+            Aastha <span className="gold-gradient-text">Services Menu</span>
           </h2>
-          <div className="w-12 h-px mx-auto mb-4" style={{ background: 'linear-gradient(to right, transparent, #D4AF37, transparent)' }} />
-          <p className="font-cormorant italic text-base sm:text-xl max-w-lg mx-auto text-center leading-relaxed px-2" style={{ color: '#9C9EA9' }}>
-            Curated rituals combining world-class formulas with bespoke precision cutting.
+          <div className="gold-rule mb-4" />
+          <p className="font-cormorant italic text-base sm:text-xl max-w-xl text-[#A6B0AC] leading-relaxed">
+            Blonde &amp; balayage, Bluetox &amp; Nanoplastia smoothing, creative haircuts, beard sculpting, clinical facials, brows &amp; nail care.
           </p>
+
+          {/* Transparent Consultation Promise */}
+          <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0d1d1a] border border-emerald-500/30 text-[11px] font-mono text-emerald-200/90">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>Upfront consultation quote before every treatment &amp; sensitive-skin patch care</span>
+          </div>
         </div>
 
-        {/* Category Filters (Horizontally scrollable on mobile, centered on desktop) */}
-        <div className="flex items-center sm:justify-center gap-2 mb-10 sm:mb-16 overflow-x-auto no-scrollbar py-2 -mx-4 px-4 sm:mx-0 sm:flex-wrap">
-          {CATEGORIES.map(({ id, label }) => (
+        {/* Category Filter Track */}
+        <div className="flex items-center sm:justify-center gap-2 mb-10 sm:mb-14 overflow-x-auto no-scrollbar py-2 -mx-4 px-4 sm:mx-0 sm:flex-wrap">
+          {serviceCategories.map(({ id, label }) => (
             <button
               key={id}
               onClick={() => {
                 audioManager.playClick();
                 setActiveCategory(id);
               }}
-              className="rounded-full font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
-              style={activeCategory === id
-                ? { background: '#D4AF37', color: '#070709', padding: '7px 18px', fontSize: '10.5px', boxShadow: '0 0 14px rgba(212,175,55,0.3)' }
-                : { background: '#111118', border: '1px solid rgba(255,255,255,0.09)', color: '#7a7c88', padding: '7px 18px', fontSize: '10.5px' }
+              className="rounded-full font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 px-5 py-2.5 text-[10.5px]"
+              style={
+                activeCategory === id
+                  ? {
+                      background: 'linear-gradient(135deg, #F6E9A8, #D4AF37)',
+                      color: '#060808',
+                      fontWeight: 700,
+                      boxShadow: '0 0 18px rgba(212,175,55,0.3)',
+                    }
+                  : {
+                      background: '#0d1615',
+                      border: '1px solid rgba(255,255,255,0.1)',
+                      color: '#A6B0AC',
+                    }
               }
             >
               {label}
@@ -313,8 +220,8 @@ export default function ServicesAtelier({ onSelectService, selectedServiceIds = 
           ))}
         </div>
 
-        {/* Grid with items-stretch ensuring every card stretches to identical height */}
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        {/* Service Cards Grid */}
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filtered.map((service) => (
             <ServiceCard
               key={service.id}
@@ -326,23 +233,22 @@ export default function ServicesAtelier({ onSelectService, selectedServiceIds = 
           ))}
         </div>
 
-        {/* Bottom CTA */}
+        {/* Bottom Consultation Strip */}
         <div className="text-center mt-12">
-          <p className="font-cormorant italic text-base mb-4" style={{ color: '#5a5c6a' }}>
-            Not sure which ritual is right for you?
+          <p className="font-cormorant italic text-base sm:text-lg mb-4 text-[#8C9893]">
+            Final pricing varies by hair length &amp; density — always confirmed before we begin.
           </p>
           <button
-            onClick={() => { audioManager.playClick(); onOpenBooking?.(); }}
-            className="inline-flex items-center gap-2 rounded-full font-bold uppercase tracking-widest cursor-pointer transition-all duration-200"
-            style={{ border: '1px solid rgba(212,175,55,0.28)', background: 'rgba(212,175,55,0.05)', color: '#D4AF37', padding: '9px 24px', fontSize: '10px' }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.1)'; e.currentTarget.style.borderColor = 'rgba(212,175,55,0.5)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.05)'; e.currentTarget.style.borderColor = 'rgba(212,175,55,0.28)'; }}
+            onClick={() => {
+              audioManager.playClick();
+              onOpenBooking?.();
+            }}
+            className="btn-outline-gold inline-flex items-center gap-2 rounded-full font-bold uppercase tracking-widest px-7 py-3 text-[10.5px]"
           >
-            <Sparkles className="w-3 h-3" />
-            Speak to a Concierge
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span>Book Free Consultation</span>
           </button>
         </div>
-
       </div>
     </section>
   );

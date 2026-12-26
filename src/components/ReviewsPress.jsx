@@ -1,99 +1,101 @@
 import React from 'react';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { Star, Quote, Award, CheckCircle } from 'lucide-react';
+import { SALON_INFO } from '../data/salonInfo';
+import { verifiedReviews, reviewTopicChips } from '../data/reviewsData';
 
-
-const reviews = [
-  {
-    name: 'Aditi Shah', initials: 'AS', title: 'Architect & Design Principal, Ambawadi',
-    rating: 5, service: 'French Balayage & Parisian Bob',
-    text: "City Scissor is in a league of its own in Ahmedabad. Rhea's understanding of undertones and Aryan's blade geometry created the most effortless balayage I've ever had.",
-  },
-  {
-    name: 'Rohan Parikh', initials: 'RP', title: 'Tech Founder, SG Highway',
-    rating: 5, service: 'Executive Fade & Royal Hot Towel Shave',
-    text: 'The Damascus hot towel shave with Kabir was an absolute ritual. Laser-clean lines, zero razor burn, and the private cabin meant I could take an important call before heading back to the office.',
-  },
-  {
-    name: 'Dr. Meera Patel', initials: 'MP', title: 'Dermatologist, Bodakdev',
-    rating: 5, service: 'Caviar Hair Botox Ritual',
-    text: 'As a dermatologist, I am extremely particular about scalp chemistry. The Black Caviar Botox protocol restored elasticity to my humidity-damaged hair with zero harsh chemicals.',
-  },
-  {
-    name: 'Naina Kothari', initials: 'NK', title: 'Fashion Editor, Vastrapur',
-    rating: 5, service: 'Haute Bridal & Red Carpet Suite',
-    text: "I've been to salons from Delhi to Dubai, and City Scissor's bridal suite is unmatched. Dr. Tanya's scalp ritual made my hair feel like silk for weeks. The definitive Ahmedabad luxury salon.",
-  },
-];
-
-const marqueeReviews = [...reviews, ...reviews];
+const marqueeReviews = [...verifiedReviews, ...verifiedReviews];
 
 export default function ReviewsPress() {
   const headerRef = useGSAPReveal('up', 0);
-  const pressRef  = useGSAPReveal('up', 0);
+  const breakdownRef = useGSAPReveal('up', 0);
+  const maxStars = Math.max(...SALON_INFO.ratings.starBreakdown.map((b) => b.count));
 
   return (
-    <section className="w-full py-16 sm:py-24 lg:py-32" style={{ background: '#070709', borderTop: '1px solid rgba(212,175,55,0.12)', overflow: 'hidden' }}>
-
+    <section
+      className="w-full py-16 sm:py-24 lg:py-32"
+      style={{
+        background: '#060908',
+        borderTop: '1px solid rgba(212,175,55,0.14)',
+        overflow: 'hidden',
+      }}
+    >
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 mb-10 sm:mb-16">
-        <div ref={headerRef} className="reveal flex flex-col items-center text-center">
-          <p className="text-[9px] uppercase tracking-[0.4em] font-mono font-semibold mb-3 sm:mb-4" style={{ color: '#D4AF37' }}>
-            Guest Commendations
+      <div className="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 mb-10 sm:mb-14">
+        <div ref={headerRef} className="flex flex-col items-center text-center">
+          <p className="text-[10px] uppercase tracking-[0.38em] font-mono font-semibold mb-3 text-[#D4AF37]">
+            Verified Guest Voices
           </p>
-          <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
-            Praised by <span className="gold-gradient-text">Ahmedabad&rsquo;s Connoisseurs</span>
+          <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
+            Loved Across <span className="gold-gradient-text">Shyamal &amp; Ahmedabad</span>
           </h2>
-          <div className="w-14 h-px mx-auto mb-4 sm:mb-5" style={{ background: 'linear-gradient(to right, transparent, #D4AF37, transparent)' }} />
-          <p className="font-cormorant italic text-base sm:text-xl max-w-xl mx-auto text-center leading-relaxed px-2" style={{ color: '#9C9EA9' }}>
-            Over 1,240 verified 5-star ratings across Ambawadi, Vastrapur, Bodakdev, and beyond.
+          <div className="gold-rule mb-4" />
+          <p className="font-cormorant italic text-base sm:text-xl max-w-xl text-[#A6B0AC] leading-relaxed">
+            Rated {SALON_INFO.ratings.google} / 5 across {SALON_INFO.ratings.googleCount}+ Google reviews and {SALON_INFO.ratings.justdial} / 5 across {SALON_INFO.ratings.justdialCount} Justdial votes.
           </p>
+
+          {/* Real Google Review Topic Chips */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-6 max-w-3xl">
+            {reviewTopicChips.map((chip) => (
+              <span
+                key={chip.label}
+                className="px-3 py-1 rounded-full text-[10px] font-mono bg-[#0c1614] border border-white/10 text-[#CBD4D0]"
+              >
+                {chip.label} <span className="text-[#D4AF37] ml-1">{chip.count}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Marquee track */}
-      <div className="relative mb-12 sm:mb-16" style={{ overflow: 'hidden' }}>
-        {/* Fades */}
-        <div className="absolute left-0 top-0 bottom-0 z-10 w-12 sm:w-24 pointer-events-none" style={{ background: 'linear-gradient(to right, #070709, transparent)' }} />
-        <div className="absolute right-0 top-0 bottom-0 z-10 w-12 sm:w-24 pointer-events-none" style={{ background: 'linear-gradient(to left, #070709, transparent)' }} />
+      {/* Infinite Marquee */}
+      <div className="relative mb-12 sm:mb-16 overflow-hidden">
+        <div
+          className="absolute left-0 top-0 bottom-0 z-10 w-10 sm:w-28 pointer-events-none"
+          style={{ background: 'linear-gradient(to right, #060908, transparent)' }}
+        />
+        <div
+          className="absolute right-0 top-0 bottom-0 z-10 w-10 sm:w-28 pointer-events-none"
+          style={{ background: 'linear-gradient(to left, #060908, transparent)' }}
+        />
 
-        <div className="marquee-track" style={{ gap: '16px', paddingLeft: '16px', paddingTop: '6px', paddingBottom: '8px' }}>
+        <div className="marquee-track gap-4 sm:gap-5 px-4 py-2 w-max">
           {marqueeReviews.map((rev, i) => (
             <div
-              key={i}
-              className="flex-shrink-0 flex flex-col p-5 sm:p-8 rounded-3xl w-[280px] xs:w-[320px] sm:w-[340px]"
-              style={{ background: '#0e0e16', border: '1px solid rgba(212,175,55,0.12)' }}
+              key={`${rev.name}-${i}`}
+              className="glass-panel shrink-0 flex flex-col p-6 sm:p-7 rounded-3xl w-[285px] xs:w-[320px] sm:w-[360px]"
             >
-              {/* Stars + quote */}
               <div className="flex items-start justify-between mb-3">
-                <Quote className="w-4 h-4 flex-shrink-0" style={{ color: 'rgba(212,175,55,0.18)' }} />
+                <Quote className="w-5 h-5 text-[#D4AF37]/30 shrink-0" />
                 <div className="flex items-center gap-0.5">
                   {[...Array(rev.rating)].map((_, idx) => (
-                    <Star key={idx} className="w-2.5 h-2.5" style={{ fill: '#D4AF37', color: '#D4AF37' }} />
+                    <Star key={idx} className="w-3 h-3 fill-[#D4AF37] text-[#D4AF37]" />
                   ))}
                 </div>
               </div>
 
-              {/* Review text */}
-              <p className="font-cormorant text-sm sm:text-[15px] italic leading-relaxed mb-4 flex-1" style={{ color: '#dde0ee' }}>
+              <p className="font-cormorant text-[15px] sm:text-base italic leading-relaxed mb-5 flex-1 text-[#E6ECEA]">
                 &ldquo;{rev.text}&rdquo;
               </p>
 
-              {/* Reviewer */}
-              <div className="pt-3 flex items-center gap-3" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-cinzel text-[10px] font-bold text-black" style={{ background: 'linear-gradient(135deg, #F4E295, #D4AF37)' }}>
+              <div className="pt-3.5 flex items-center gap-3 border-t border-white/8">
+                <div
+                  className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-cinzel text-[11px] font-bold text-[#060808]"
+                  style={{ background: 'linear-gradient(135deg, #F6E9A8, #D4AF37)' }}
+                >
                   {rev.initials}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-1 mb-0.5">
-                    <span className="font-cinzel text-[11px] font-bold text-white truncate">{rev.name}</span>
-                    <span className="flex items-center gap-0.5 flex-shrink-0 text-[9px] font-mono" style={{ color: '#34d399' }}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-cinzel text-xs font-bold text-white truncate">
+                      {rev.name}
+                    </span>
+                    <span className="flex items-center gap-1 shrink-0 text-[9px] font-mono text-emerald-400">
                       <CheckCircle className="w-2.5 h-2.5" />
-                      Verified
+                      Google
                     </span>
                   </div>
-                  <p className="text-[10px] truncate" style={{ color: '#6a6c7a' }}>{rev.title}</p>
-                  <p className="text-[9px] font-mono" style={{ color: '#D4AF37' }}>{rev.service}</p>
+                  <p className="text-[10px] text-[#9CE2D5] font-mono truncate">{rev.service}</p>
                 </div>
               </div>
             </div>
@@ -101,35 +103,72 @@ export default function ReviewsPress() {
         </div>
       </div>
 
-      {/* Press awards */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-16">
-        <div ref={pressRef} className="reveal p-6 sm:p-8 rounded-2xl" style={{ background: '#0d0d13', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <p className="text-center text-[9px] uppercase tracking-[0.35em] mb-7 font-mono" style={{ color: '#4a4c5a' }}>
-            As Recognised By
-          </p>
-          <div className="flex flex-wrap items-center justify-around gap-6 text-center">
-            {[
-              { Icon: Award,       title: 'Times Lifestyle Awards', sub: 'Best Luxury Salon Gujarat 2025' },
-              { Icon: Star,        title: 'Google Verified',        sub: '4.9 / 5.0 · 1,240+ Reviews'   },
-              { Icon: CheckCircle, title: "L'Oréal Coiffure",       sub: 'Master Color Atelier Center'   },
-            ].map(({ Icon, title, sub }, i, arr) => (
-              <React.Fragment key={title}>
-                <div className="flex flex-col items-center gap-1.5">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-1" style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}>
-                    <Icon className="w-4 h-4" style={{ color: '#D4AF37' }} />
-                  </div>
-                  <span className="font-cinzel text-[11px] font-bold" style={{ color: '#D4AF37', letterSpacing: '0.08em' }}>{title}</span>
-                  <span className="text-[10px] font-mono" style={{ color: '#8a8c98' }}>{sub}</span>
+      {/* Transparent Google Star Breakdown + Platform Recognition */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-10 lg:px-16">
+        <div
+          ref={breakdownRef}
+          className="glass-panel p-6 sm:p-9 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          {/* Star Distribution Bars */}
+          <div className="lg:col-span-6 space-y-2.5">
+            <div className="flex items-baseline justify-between mb-3">
+              <span className="text-[10px] uppercase tracking-[0.28em] font-mono text-[#D4AF37] font-semibold">
+                Google Rating Breakdown
+              </span>
+              <span className="font-mono text-xs text-[#A6B0AC]">
+                {SALON_INFO.ratings.googleCount} total reviews
+              </span>
+            </div>
+            {SALON_INFO.ratings.starBreakdown.map((row) => (
+              <div key={row.stars} className="flex items-center gap-3 text-xs font-mono">
+                <span className="w-8 text-[#CBD4D0] shrink-0">{row.stars} ★</span>
+                <div className="flex-1 h-2 rounded-full bg-white/8 overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(2, (row.count / maxStars) * 100)}%`,
+                      background:
+                        row.stars >= 4
+                          ? 'linear-gradient(90deg, #1e6b5e, #D4AF37, #F4E295)'
+                          : 'rgba(201,91,107,0.65)',
+                    }}
+                  />
                 </div>
-                {i < arr.length - 1 && (
-                  <div className="hidden sm:block" style={{ width: '1px', height: '36px', background: 'rgba(255,255,255,0.06)' }} />
-                )}
-              </React.Fragment>
+                <span className="w-10 text-right text-[#A6B0AC] shrink-0">{row.count}</span>
+              </div>
             ))}
+          </div>
+
+          {/* Recognition Badges */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl p-5 bg-[#0b1514] border border-[#D4AF37]/25 flex flex-col gap-2">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#D4AF37]/12 border border-[#D4AF37]/30">
+                <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
+              </div>
+              <span className="font-cinzel text-2xl font-bold text-white">
+                {SALON_INFO.ratings.google} / 5.0
+              </span>
+              <span className="text-xs font-mono text-[#F4E295]">Google Verified</span>
+              <span className="text-[11px] text-[#A6B0AC]">
+                610 five-star ratings from Shyamal &amp; Jodhpur guests
+              </span>
+            </div>
+
+            <div className="rounded-2xl p-5 bg-[#0b1514] border border-[#9CE2D5]/22 flex flex-col gap-2">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0f3a34]/50 border border-[#9CE2D5]/30">
+                <Award className="w-4 h-4 text-[#9CE2D5]" />
+              </div>
+              <span className="font-cinzel text-2xl font-bold text-white">
+                {SALON_INFO.ratings.justdial} / 5.0
+              </span>
+              <span className="text-xs font-mono text-[#9CE2D5]">Justdial Rated</span>
+              <span className="text-[11px] text-[#A6B0AC]">
+                Backed by {SALON_INFO.ratings.justdialCount} community votes
+              </span>
+            </div>
           </div>
         </div>
       </div>
-
     </section>
   );
 }

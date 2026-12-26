@@ -1,56 +1,61 @@
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useRef, useEffect } from 'react';
 
 /**
- * Drop-in replacement for the old IntersectionObserver-based useReveal.
- * Uses GSAP ScrollTrigger for smooth, GPU-accelerated entrances.
- * 
- * @param {'up'|'down'|'left'|'right'|'scale'} direction  Animation direction
- * @param {number} delayMs  Delay in milliseconds before animation starts
+ * Reliable, GPU-accelerated scroll reveal hook.
+ * Guarantees elements are NEVER stuck invisible even after instant anchor jumps or lazy mounts.
  */
 export function useGSAPReveal(direction = 'up', delayMs = 0) {
   const ref = useRef(null);
 
-  useGSAP(() => {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      return;
+    }
+
     const isMobile = window.innerWidth < 768;
+    const dist = isMobile ? 16 : 24;
+    let initialTransform = `translate3d(0, ${dist}px, 0)`;
+    if (direction === 'down') initialTransform = `translate3d(0, -${dist}px, 0)`;
+    if (direction === 'left' && !isMobile) initialTransform = `translate3d(-${dist}px, 0, 0)`;
+    if (direction === 'right' && !isMobile) initialTransform = `translate3d(${dist}px, 0, 0)`;
+    if (direction === 'scale') initialTransform = 'scale(0.97)';
 
-    // Ensure element is fully visible by default in case GSAP doesn't fire
-    // (e.g. prefers-reduced-motion, SSR, or if already in viewport on load)
-    gsap.set(el, { opacity: 1, y: 0, x: 0, scale: 1, clearProps: 'none' });
-
-    let fromVars = { opacity: 0 };
-
-    if (direction === 'up')    fromVars = { opacity: 0, y: isMobile ? 18 : 36 };
-    if (direction === 'down')  fromVars = { opacity: 0, y: isMobile ? -18 : -36 };
-    // On mobile, never translate on X to avoid horizontal scrollbar blowout
-    if (direction === 'left')  fromVars = { opacity: 0, x: isMobile ? 0 : -40, y: isMobile ? 18 : 0 };
-    if (direction === 'right') fromVars = { opacity: 0, x: isMobile ? 0 : 40, y: isMobile ? 18 : 0 };
-    if (direction === 'scale') fromVars = { opacity: 0, scale: isMobile ? 0.98 : 0.94 };
-
-    const toVars = {
-      opacity: 1,
-      y: 0,
-      x: 0,
-      scale: 1,
-      duration: isMobile ? 0.6 : 1.1,
-      delay: isMobile ? 0 : delayMs / 1000,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: el,
-        start: isMobile ? 'top 95%' : 'top 88%',
-        toggleActions: 'play none none none', // play once only
-      },
+    const show = () => {
+      el.style.transition = `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+      el.style.opacity = '1';
+      el.style.transform = 'translate3d(0, 0, 0) scale(1)';
     };
 
-    gsap.fromTo(el, fromVars, toVars);
-  }, { scope: ref });
+    // If element is already in or above the viewport on mount, show immediately
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98) {
+      el.style.opacity = '1';
+      el.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      return;
+    }
+
+    el.style.opacity = '0.01';
+    el.style.transform = initialTransform;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          show();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [direction, delayMs]);
 
   return ref;
 }

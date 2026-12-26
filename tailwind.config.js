@@ -7,23 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
+        emerald: {
+          sanctuary: '#0f3a34',
+          deep: '#0b2924',
+          glow: '#1e6b5e',
+        },
         gold: {
           primary: '#D4AF37',
           light: '#F4E295',
           dark: '#9A7B20',
         },
         rose: {
-          gold: '#C98993',
+          signet: '#C95B6B',
+          gold: '#D9929D',
         },
       },
       fontFamily: {
-        cinzel: ['Cinzel', 'serif'],
-        syne: ['Syne', 'sans-serif'],
-        cormorant: ['Cormorant Garamond', 'serif'],
-        montserrat: ['Montserrat', 'sans-serif'],
+        cinzel: ['Cinzel', 'Georgia', 'serif'],
+        cormorant: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Plus Jakarta Sans', 'sans-serif'],
       },
     },
   },
   plugins: [],
-}
+};

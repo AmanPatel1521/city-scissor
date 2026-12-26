@@ -2,30 +2,32 @@ import React, { useState, lazy, Suspense } from 'react';
 import PreHeroCutComb from './components/PreHeroCutComb';
 import { audioManager } from './utils/audioManager';
 
-// Code-split sections for instant initial paint
+// Code-split every secondary/offscreen section for ultra-fast mobile first paint
+const AmbientEffects = lazy(() => import('./components/AmbientEffects'));
 const Navbar = lazy(() => import('./components/Navbar'));
 const HeroSection = lazy(() => import('./components/HeroSection'));
+const KineticMarquee = lazy(() => import('./components/KineticMarquee'));
 const TrustMetricsStrip = lazy(() => import('./components/TrustMetricsStrip'));
+const ScrollytellingJourney = lazy(() => import('./components/ScrollytellingJourney'));
 const ServicesAtelier = lazy(() => import('./components/ServicesAtelier'));
-const MobileBottomBar = lazy(() => import('./components/MobileBottomBar'));
-const StreetViewLocation = lazy(() => import('./components/StreetViewLocation'));
+const ApothecaryShelf = lazy(() => import('./components/ApothecaryShelf'));
 const LookbookGallery = lazy(() => import('./components/LookbookGallery'));
 const MasterStylists = lazy(() => import('./components/MasterStylists'));
 const VIPTourExperience = lazy(() => import('./components/VIPTourExperience'));
 const ReviewsPress = lazy(() => import('./components/ReviewsPress'));
+const StreetViewLocation = lazy(() => import('./components/StreetViewLocation'));
 const Footer = lazy(() => import('./components/Footer'));
+const MobileBottomBar = lazy(() => import('./components/MobileBottomBar'));
 const BookingConcierge = lazy(() => import('./components/BookingConcierge'));
 
 export default function App() {
   const [introProgress, setIntroProgress] = useState(0);
-  const [heroDwellProgress, setHeroDwellProgress] = useState(0);
   const [isIntroDone, setIsIntroDone] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const [selectedServiceId, setSelectedServiceId] = useState('hc-master-sculpt');
+  const [selectedServiceId, setSelectedServiceId] = useState('hc-creative-bob');
   const [selectedStylistId, setSelectedStylistId] = useState('any');
   const [isAudioActive, setIsAudioActive] = useState(true);
 
-  // Deterministic Audio Toggle
   const handleToggleAudio = () => {
     const nextState = !isAudioActive;
     if (nextState) {
@@ -48,29 +50,25 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleExploreLocation = () => {
-    const el = document.getElementById('location');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  // The Hero Section & Menus should only be visible after the pre-hero sequence completes
   const isSequenceFinished = introProgress >= 0.95 || isIntroDone;
-  // Defer heavy offscreen media sections until intro begins or completes
   const shouldMountOffscreen = isSequenceFinished || introProgress > 0.05;
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#F8F8FA] selection:bg-[#D4AF37] selection:text-black font-sans relative">
-      
-      {/* 1. Pre-Hero 3D "Cut & Comb" Pure Visual 3D Sequence (Zero Text Clutter) */}
+    <div className="min-h-screen bg-[#060808] text-[#F7F5F0] selection:bg-[#D4AF37] selection:text-black font-sans relative">
+      {/* 1. Pre-Hero 3D Archway Curtain Reveal */}
       <PreHeroCutComb
-        onIntroProgress={(p, dwell) => {
-          setIntroProgress(p);
-          setHeroDwellProgress(dwell);
-        }}
+        onIntroProgress={(p) => setIntroProgress(p)}
         onIntroComplete={() => setIsIntroDone(true)}
       />
 
-      {/* 2. Glassmorphic Navigation Bar (Displayed strictly after prehero sequence ends) */}
+      {/* 2. Scroll Progress Ribbon & Desktop Spotlight Aura */}
+      {shouldMountOffscreen && (
+        <Suspense fallback={null}>
+          <AmbientEffects />
+        </Suspense>
+      )}
+
+      {/* 3. Glassmorphic Navigation Bar */}
       {shouldMountOffscreen && (
         <div
           className="transition-opacity duration-700 ease-out"
@@ -90,7 +88,7 @@ export default function App() {
         </div>
       )}
 
-      {/* 3. Main Content: Hero Section & Services */}
+      {/* 4. Main Sanctuary Narrative Flow */}
       {shouldMountOffscreen && (
         <main
           className="w-full relative z-10 flex flex-col"
@@ -102,26 +100,26 @@ export default function App() {
             <HeroSection
               onOpenBooking={() => handleOpenBooking()}
               onExploreServices={handleExploreServices}
-              onExploreLocation={handleExploreLocation}
             />
+            <KineticMarquee />
             <TrustMetricsStrip />
           </Suspense>
 
-          {/* 4. Dedicated Ambawadi Studio Location & Dark City Map */}
           <Suspense fallback={<div className="w-full min-h-[300px]" />}>
-            <StreetViewLocation />
+            <ScrollytellingJourney onOpenBooking={() => handleOpenBooking()} />
           </Suspense>
 
-          {/* 5. Signature Services Atelier Menu */}
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="w-full min-h-[300px]" />}>
             <ServicesAtelier
               onSelectService={(id) => setSelectedServiceId(id)}
-              selectedServiceIds={[selectedServiceId]}
-              onOpenBooking={() => handleOpenBooking(selectedServiceId)}
+              onOpenBooking={(serviceId) => handleOpenBooking(serviceId || selectedServiceId)}
             />
           </Suspense>
 
-          {/* 6. Interactive Before/After Lookbook Transformations & Media Sections */}
+          <Suspense fallback={<div className="w-full min-h-[300px]" />}>
+            <ApothecaryShelf />
+          </Suspense>
+
           <Suspense fallback={<div className="w-full min-h-[300px]" />}>
             <LookbookGallery onOpenBooking={() => handleOpenBooking()} />
             <MasterStylists
@@ -133,11 +131,12 @@ export default function App() {
             />
             <VIPTourExperience onOpenBooking={() => handleOpenBooking()} />
             <ReviewsPress />
+            <StreetViewLocation />
           </Suspense>
         </main>
       )}
 
-      {/* 10. Luxury Footer */}
+      {/* 5. Luxury Footer */}
       {shouldMountOffscreen && (
         <div
           className="transition-opacity duration-700 ease-out"
@@ -153,14 +152,14 @@ export default function App() {
         </div>
       )}
 
-      {/* 11. Mobile Sticky Action Bar */}
+      {/* 6. Mobile Quick Action Bar */}
       {isSequenceFinished && !isBookingOpen && (
         <Suspense fallback={null}>
           <MobileBottomBar onOpenBooking={() => handleOpenBooking()} />
         </Suspense>
       )}
 
-      {/* 12. Multi-Step Bespoke Booking Concierge Modal (Loaded on-demand) */}
+      {/* 7. Bespoke Booking Concierge Modal */}
       {isBookingOpen && (
         <Suspense fallback={null}>
           <BookingConcierge
@@ -171,7 +170,6 @@ export default function App() {
           />
         </Suspense>
       )}
-
     </div>
   );
 }
