@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Menu, X, Volume2, VolumeX, Phone } from 'lucide-react';
 import AasthaLogo from './AasthaLogo';
+import MagneticButton from './MagneticButton';
 import { SALON_INFO, isSalonOpenNow, getSalonLocalTime } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
 
@@ -140,7 +141,7 @@ export default function Navbar({ onOpenBooking, isAudioActive, onToggleAudio }) 
           </button>
 
           {/* Reserve Slot CTA */}
-          <button
+          <MagneticButton
             onClick={() => {
               audioManager.playClick();
               onOpenBooking();
@@ -149,7 +150,7 @@ export default function Navbar({ onOpenBooking, isAudioActive, onToggleAudio }) 
           >
             <Calendar className="w-3.5 h-3.5 text-black shrink-0" />
             <span>Book Visit</span>
-          </button>
+          </MagneticButton>
 
           {/* Mobile / Tablet Hamburger */}
           <button

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Scissors, ArrowRight, Star, Sparkles } from 'lucide-react';
 import AasthaLogo from './AasthaLogo';
+import MagneticButton from './MagneticButton';
 import { SALON_INFO, isSalonOpenNow } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
 import { useTilt3D } from '../hooks/useTilt3D';
@@ -250,7 +251,7 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           ref={buttonsRef}
           className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mx-auto w-full max-w-[320px] sm:max-w-none px-2 mb-6 sm:mb-7"
         >
-          <button
+          <MagneticButton
             onClick={() => {
               audioManager.playScissorSnip();
               onOpenBooking();
@@ -259,9 +260,9 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           >
             <Scissors className="w-4 h-4 text-black shrink-0" />
             <span>Reserve Chair</span>
-          </button>
+          </MagneticButton>
 
-          <button
+          <MagneticButton
             onClick={() => {
               audioManager.playClick();
               onExploreServices?.();
@@ -270,7 +271,7 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           >
             <span>Explore Rituals</span>
             <ArrowRight className="w-4 h-4 text-[#D4AF37] shrink-0" />
-          </button>
+          </MagneticButton>
         </div>
 
         {/* 5. Live Social Proof Micro-Strip */}

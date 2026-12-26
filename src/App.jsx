@@ -3,8 +3,10 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import { audioManager } from './utils/audioManager';
 
-// Code-split below-the-fold sections & modal for ultra-fast mobile first paint
+// Code-split below-the-fold cinematic sections & modal for fast mobile first paint
 const AmbientEffects = lazy(() => import('./components/AmbientEffects'));
+const GoldenSilkThread = lazy(() => import('./components/GoldenSilkThread'));
+const ArchwayPortal = lazy(() => import('./components/ArchwayPortal'));
 const KineticMarquee = lazy(() => import('./components/KineticMarquee'));
 const TrustMetricsStrip = lazy(() => import('./components/TrustMetricsStrip'));
 const ScrollytellingJourney = lazy(() => import('./components/ScrollytellingJourney'));
@@ -61,12 +63,22 @@ export default function App() {
         onToggleAudio={handleToggleAudio}
       />
 
-      {/* Main Sanctuary Experience */}
+      {/* Main Sanctuary Experience (note: no overflow-hidden here so sticky portals & card decks work) */}
       <main className="w-full relative z-10 flex flex-col">
+        {/* Continuous Molten-Gold Silk Thread weaving down the entire journey */}
+        <Suspense fallback={null}>
+          <GoldenSilkThread />
+        </Suspense>
+
         <HeroSection
           onOpenBooking={() => handleOpenBooking()}
           onExploreServices={handleExploreServices}
         />
+
+        {/* Expanding Archway Keyhole Portal Reveal */}
+        <Suspense fallback={<div className="w-full min-h-[100svh] bg-[#060808]" />}>
+          <ArchwayPortal />
+        </Suspense>
 
         <Suspense fallback={<div className="w-full min-h-[120px]" />}>
           <KineticMarquee />

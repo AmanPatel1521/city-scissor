@@ -2,6 +2,7 @@ import React from 'react';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Globe, ArrowRight, Scissors } from 'lucide-react';
 import AasthaLogo from './AasthaLogo';
+import MagneticButton from './MagneticButton';
 import { SALON_INFO } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
 
@@ -43,7 +44,7 @@ export default function Footer({ onOpenBooking }) {
             Visit {SALON_INFO.name} at Shangrila Arcade on 100 Feet Anand Nagar Road near Shyamal. Open every day from 9:30 AM to 9:00 PM.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xs sm:max-w-none mx-auto">
-            <button
+            <MagneticButton
               onClick={() => {
                 audioManager.playScissorSnip();
                 onOpenBooking?.();
@@ -53,7 +54,7 @@ export default function Footer({ onOpenBooking }) {
               <Scissors className="w-4 h-4 text-black" />
               <span>Book Your Chair</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </MagneticButton>
             <a
               href={`tel:${SALON_INFO.phoneRaw}`}
               className="btn-outline-gold w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest"

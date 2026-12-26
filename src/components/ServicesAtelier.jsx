@@ -6,7 +6,16 @@ import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { useTilt3D } from '../hooks/useTilt3D';
 import { animate, stagger } from 'animejs';
 
-function ServiceCard({ service, cardRef, onSelectService, onOpenBooking }) {
+// Local fast WebP transformation previews mapped to service categories
+const CATEGORY_PREVIEW_MAP = {
+  haircut: { image: '/images/bob_after.webp', label: 'Precision Cut Preview' },
+  color: { image: '/images/balayage_after.webp', label: 'Blonde & Balayage Glow' },
+  treatments: { image: '/images/botox_after.webp', label: 'Bluetox Mirror Finish' },
+  grooming: { image: '/images/fade_haircut_after.webp', label: 'Clean Fade & Beard' },
+  skin: { image: '/images/botox_after.webp', label: 'Clinical Radiance Care' },
+};
+
+function ServiceCard({ service, cardRef, onSelectService, onOpenBooking, onHoverStart, onHoverEnd }) {
   const tilt = useTilt3D(4);
   return (
     <div
@@ -15,7 +24,9 @@ function ServiceCard({ service, cardRef, onSelectService, onOpenBooking }) {
     >
       <div
         {...tilt}
-        className="spotlight-card group flex flex-col flex-1 h-full rounded-2xl overflow-hidden relative"
+        onMouseEnter={() => onHoverStart?.(service)}
+        onMouseLeave={() => onHoverEnd?.()}
+        className="spotlight-card sheen-card group flex flex-col flex-1 h-full rounded-2xl overflow-hidden relative"
         style={
           service.featured
             ? {
@@ -116,10 +127,19 @@ function ServiceCard({ service, cardRef, onSelectService, onOpenBooking }) {
 
 export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [preview, setPreview] = useState(null);
+  const [canPeek, setCanPeek] = useState(false);
+  const peekRef = useRef(null);
   const headerRef = useGSAPReveal('up', 0);
   const gridRef = useRef(null);
   const cardRefs = useRef([]);
   cardRefs.current = [];
+
+  useEffect(() => {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setCanPeek(fine && !reduced);
+  }, []);
 
   const addToRefs = (el) => {
     if (el && !cardRefs.current.includes(el)) {
@@ -143,33 +163,70 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
       return;
     }
 
-    cards.forEach((card) => {
-      card.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
-    });
-
     try {
       animate(cards, {
-        translateY: [28, 0],
-        opacity: [0.25, 1],
-        scale: [0.98, 1],
-        delay: stagger(55, { start: 20 }),
+        translateY: [24, 0],
+        opacity: [0.35, 1],
+        scale: [0.985, 1],
+        delay: stagger(45, { start: 10 }),
         ease: 'outExpo',
-        duration: 550,
+        duration: 500,
       });
     } catch {}
   }, [activeCategory, filtered.length]);
 
+  const handleGridMove = (e) => {
+    if (!canPeek || !peekRef.current) return;
+    const x = e.clientX + 26;
+    const y = e.clientY - 110;
+    peekRef.current.style.transform = `translate3d(${Math.min(x, window.innerWidth - 190)}px, ${Math.max(80, y)}px, 0) rotate(2deg)`;
+  };
+
   return (
     <section
       id="services"
-      className="w-full py-16 sm:py-24 lg:py-32 px-4 sm:px-10 lg:px-16"
+      onMouseMove={canPeek ? handleGridMove : undefined}
+      onMouseLeave={canPeek ? () => setPreview(null) : undefined}
+      className="w-full py-16 sm:py-24 lg:py-32 px-4 sm:px-10 lg:px-16 relative"
       style={{
         background: '#060a09',
         borderTop: '1px solid rgba(212,175,55,0.14)',
       }}
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Floating Arched Cursor-Peek Preview (Desktop pointer-fine only) */}
+      {canPeek && (
+        <div
+          ref={peekRef}
+          aria-hidden="true"
+          className="fixed top-0 left-0 z-40 pointer-events-none w-[160px] aspect-[3/4] arch-frame-sm overflow-hidden border border-[#F4E295]/55 shadow-[0_24px_60px_rgba(0,0,0,0.85)] bg-[#0b1514] transition-opacity duration-200"
+          style={{
+            opacity: preview ? 1 : 0,
+            transform: 'translate3d(-999px, -999px, 0)',
+          }}
+        >
+          {preview && (
+            <>
+              <img
+                src={preview.image}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(6,10,9,0.92) 0%, transparent 55%)',
+                }}
+              />
+              <span className="absolute bottom-3 left-2 right-2 text-center text-[9px] font-mono uppercase tracking-wider text-[#F4E295]">
+                {preview.label}
+              </span>
+            </>
+          )}
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div ref={headerRef} className="flex flex-col items-center text-center mb-8 sm:mb-12">
           <p className="text-[10px] uppercase tracking-[0.35em] font-mono font-semibold text-[#D4AF37] mb-3">
@@ -183,7 +240,6 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
             Blonde &amp; balayage, Bluetox &amp; Nanoplastia smoothing, creative haircuts, beard sculpting, clinical facials, brows &amp; nail care.
           </p>
 
-          {/* Transparent Consultation Promise */}
           <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0d1d1a] border border-emerald-500/30 text-[11px] font-mono text-emerald-200/90">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>Upfront consultation quote before every treatment &amp; sensitive-skin patch care</span>
@@ -229,11 +285,16 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
               service={service}
               onSelectService={onSelectService}
               onOpenBooking={onOpenBooking}
+              onHoverStart={(s) => {
+                if (!canPeek) return;
+                const mapped = CATEGORY_PREVIEW_MAP[s.category];
+                if (mapped) setPreview(mapped);
+              }}
+              onHoverEnd={() => setPreview(null)}
             />
           ))}
         </div>
 
-        {/* Bottom Consultation Strip */}
         <div className="text-center mt-12">
           <p className="font-cormorant italic text-base sm:text-lg mb-4 text-[#8C9893]">
             Final pricing varies by hair length &amp; density — always confirmed before we begin.

@@ -50,6 +50,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  overflow-x: clip;
 }
 
 /* Explicit Font Rules */
@@ -148,6 +149,27 @@ body {
 
 .spotlight-card:hover::before {
   opacity: 1;
+}
+
+/* Diagonal Ring-Light Sheen Sweep on Service Cards */
+.sheen-card::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(244, 226, 149, 0.14) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%) translateY(-10%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sheen-card:hover::after {
+  transform: translateX(110%) translateY(10%);
 }
 
 /* Pill System */
