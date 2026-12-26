@@ -1,5 +1,5 @@
 /**
- * Verified positive guest testimonials sourced verbatim from Aastha Salon's Google reviews.
+ * Verified positive guest testimonials sourced verbatim from Astha Salon's Google reviews.
  */
 export const verifiedReviews = [
   {
@@ -24,7 +24,7 @@ export const verifiedReviews = [
     title: 'Google Verified Guest',
     rating: 5,
     service: 'Haircut & Refreshing Wash',
-    text: 'I had my first haircut at Aastha Salon and it was a great experience. Mr. Bharat did my haircut and he is skilled and professional in his work. The hair wash was also done wonderfully well.',
+    text: 'I had my first haircut at Astha Salon and it was a great experience. Mr. Bharat did my haircut and he is skilled and professional in his work. The hair wash was also done wonderfully well.',
   },
   {
     name: 'Dimpal Vaishnav',
@@ -48,7 +48,7 @@ export const verifiedReviews = [
     title: 'Google Verified Guest',
     rating: 5,
     service: 'Corrective Eyebrow Threading',
-    text: 'Visited Aastha Salon specifically to repair uneven eyebrows, and Miss Sanjana cured my eyebrows so well. Gentle hands, thoughtful care — will definitely visit often.',
+    text: 'Visited Astha Salon specifically to repair uneven eyebrows, and Miss Sanjana cured my eyebrows so well. Gentle hands, thoughtful care — will definitely visit often.',
   },
   {
     name: 'Komal Prajapati',

@@ -1,10 +1,10 @@
 /**
- * Single source of truth for Aastha Salon verified business details
+ * Single source of truth for Astha Salon verified business details
  * Extracted from Google Business Profile: ASTHA UNISEX SALON (આસ્થા યુનિસેક્સ)
  */
 export const SALON_INFO = {
-  name: 'Aastha Salon',
-  legalName: 'Aastha Unisex Salon',
+  name: 'Astha Salon',
+  legalName: 'Astha Unisex Salon',
   gujaratiName: 'આસ્થા યુનિસેક્સ',
   tagline: 'Blonde & Balayage Specialist Studio',
   subTagline: 'Step in for the luxury, stay for the glow-up.',

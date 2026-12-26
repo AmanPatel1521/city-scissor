@@ -67,7 +67,7 @@ export default function LookbookGallery({ onOpenBooking }) {
           </h2>
           <div className="gold-rule mb-4" />
           <p className="font-cormorant italic text-base sm:text-xl max-w-xl text-[#A6B0AC] leading-relaxed">
-            Drag the golden divider (or use left/right arrow keys) to compare before &amp; after transformations crafted at Aastha Salon.
+            Drag the golden divider (or use left/right arrow keys) to compare before &amp; after transformations crafted at Astha Salon.
           </p>
         </div>
 

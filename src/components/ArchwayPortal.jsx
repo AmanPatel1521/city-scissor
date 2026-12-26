@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 
 /**
  * Expanding Archway Portal ("Keyhole" Scroll Reveal)
- * Mirrors Aastha Salon's real arched black-framed glass doorway at Shangrila Arcade.
+ * Mirrors Astha Salon's real arched black-framed glass doorway at Shangrila Arcade.
  * Uses pure GPU clip-path + transform scrubbed inside rAF — silky 60fps on desktop & mobile.
  */
 export default function ArchwayPortal() {
@@ -104,7 +104,7 @@ export default function ArchwayPortal() {
     <section
       ref={sectionRef}
       id="portal"
-      aria-label="Enter Aastha Salon Sanctuary"
+      aria-label="Enter Astha Salon Sanctuary"
       className="relative w-full bg-[#060808]"
       style={{ height: '195vh' }}
     >
@@ -130,7 +130,7 @@ export default function ArchwayPortal() {
           <img
             ref={imgRef}
             src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80"
-            alt="Inside Aastha Salon sanctuary at Shangrila Arcade"
+            alt="Inside Astha Salon sanctuary at Shangrila Arcade"
             loading="lazy"
             className="w-full h-full object-cover will-change-transform"
             style={{

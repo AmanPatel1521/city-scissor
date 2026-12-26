@@ -1,7 +1,7 @@
 import React from 'react';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { MapPin, Phone, Mail, Clock, Instagram, MessageCircle, Globe, ArrowRight, Scissors } from 'lucide-react';
-import AasthaLogo from './AasthaLogo';
+import AsthaLogo from './AsthaLogo';
 import MagneticButton from './MagneticButton';
 import { SALON_INFO } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
@@ -73,10 +73,10 @@ export default function Footer({ onOpenBooking }) {
             {/* Brand */}
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <AasthaLogo className="w-10 h-10" />
+                <AsthaLogo className="w-10 h-10" />
                 <div>
                   <span className="font-cinzel text-lg font-bold text-white tracking-wider block leading-none">
-                    AASTHA <span className="gold-gradient-text">SALON</span>
+                    ASTHA <span className="gold-gradient-text">SALON</span>
                   </span>
                   <span className="text-[10px] text-[#9CE2D5] font-mono">
                     {SALON_INFO.gujaratiName}
@@ -98,7 +98,7 @@ export default function Footer({ onOpenBooking }) {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Aastha Salon ${label}`}
+                    aria-label={`Astha Salon ${label}`}
                     className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#0d1816] border border-white/10 text-[#A6B0AC] hover:text-[#F4E295] hover:border-[#D4AF37]/45 transition-colors"
                   >
                     <Icon className="w-4 h-4" />
@@ -186,7 +186,7 @@ export default function Footer({ onOpenBooking }) {
                   >
                     <img
                       src={img}
-                      alt={`Aastha Salon look ${i + 1}`}
+                      alt={`Astha Salon look ${i + 1}`}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       style={{ filter: 'brightness(0.75)' }}

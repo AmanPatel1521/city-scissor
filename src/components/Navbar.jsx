@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Menu, X, Volume2, VolumeX, Phone } from 'lucide-react';
-import AasthaLogo from './AasthaLogo';
+import AsthaLogo from './AsthaLogo';
 import MagneticButton from './MagneticButton';
 import { SALON_INFO, isSalonOpenNow, getSalonLocalTime } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
@@ -61,14 +61,14 @@ export default function Navbar({ onOpenBooking, isAudioActive, onToggleAudio }) 
             audioManager.playScissorSnip();
           }}
           className="flex items-center gap-3 group shrink-0"
-          aria-label="Aastha Salon Home"
+          aria-label="Astha Salon Home"
         >
           <div className="group-hover:scale-105 transition-transform duration-300">
-            <AasthaLogo className="w-9 h-9 sm:w-10 sm:h-10" />
+            <AsthaLogo className="w-9 h-9 sm:w-10 sm:h-10" />
           </div>
           <div className="flex flex-col text-left">
             <span className="font-cinzel text-sm sm:text-base font-bold tracking-wider text-white whitespace-nowrap">
-              AASTHA <span className="gold-gradient-text">SALON</span>
+              ASTHA <span className="gold-gradient-text">SALON</span>
             </span>
             <span className="text-[8px] sm:text-[9px] tracking-[0.2em] text-[#9CE2D5]/80 uppercase font-mono whitespace-nowrap">
               Unisex Studio • Shyamal

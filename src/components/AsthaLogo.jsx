@@ -1,15 +1,15 @@
 import React, { useId } from 'react';
 
 /**
- * Bespoke Aastha Salon Architectural Emblem
+ * Bespoke Astha Salon Architectural Emblem
  * Inspired by Shangrila Arcade's arched black-framed doorway, deep emerald sanctuary walls,
  * antique champagne gold filigree, and a refined crimson-rose jewel pivot dot.
  */
-export default function AasthaLogo({ className = 'w-10 h-10', glow = true }) {
+export default function AsthaLogo({ className = 'w-10 h-10', glow = true }) {
   const uid = useId().replace(/:/g, '');
-  const goldId = `aasthaGold-${uid}`;
-  const bgId = `aasthaBg-${uid}`;
-  const glowId = `aasthaGlow-${uid}`;
+  const goldId = `asthaGold-${uid}`;
+  const bgId = `asthaBg-${uid}`;
+  const glowId = `asthaGlow-${uid}`;
 
   return (
     <div className={`relative inline-flex items-center justify-center ${className} select-none`}>
@@ -88,7 +88,7 @@ export default function AasthaLogo({ className = 'w-10 h-10', glow = true }) {
           d="M 120 40 C 114 48, 114 55, 120 60 C 126 55, 126 48, 120 40 Z"
           fill={`url(#${goldId})`}
         />
-        {/* Crimson-Rose Signet Jewel Pivot (nodding to Aastha's storefront mark) */}
+        {/* Crimson-Rose Signet Jewel Pivot (nodding to Astha's storefront mark) */}
         <circle cx="120" cy="126" r="6" fill="#C95B6B" stroke="#F4E295" strokeWidth="2" />
 
         {/* Ground Architectural Baseline */}

@@ -233,7 +233,7 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
             Everything Under One Roof
           </p>
           <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-[46px] font-bold text-white mb-3">
-            Aastha <span className="gold-gradient-text">Services Menu</span>
+            Astha <span className="gold-gradient-text">Services Menu</span>
           </h2>
           <div className="gold-rule mb-4" />
           <p className="font-cormorant italic text-base sm:text-xl max-w-xl text-[#A6B0AC] leading-relaxed">

@@ -166,7 +166,7 @@ export default function MasterStylists({ onSelectStylist, onOpenBooking }) {
             The People Behind the Craft
           </p>
           <h2 className="font-cinzel text-3xl sm:text-4xl lg:text-[46px] font-bold text-white mb-3">
-            Aastha <span className="gold-gradient-text">Artist Collective</span>
+            Astha <span className="gold-gradient-text">Artist Collective</span>
           </h2>
           <div className="gold-rule mb-4" />
           <p className="font-cormorant italic text-lg sm:text-xl max-w-xl text-[#A6B0AC] leading-relaxed">

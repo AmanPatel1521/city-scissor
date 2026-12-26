@@ -114,7 +114,7 @@ export default function ApothecaryShelf() {
   const buildWhatsAppUrl = (items, title) => {
     const lines = items.map((i) => `• ${i.name} (₹${i.price.toLocaleString('en-IN')})`).join('\n');
     const sum = items.reduce((acc, i) => acc + i.price, 0);
-    const msg = `Hello Aastha Salon, I would like to reserve these ${title} for pickup at Shangrila Arcade:\n${lines}\n\nEstimated Total: ₹${sum.toLocaleString('en-IN')}`;
+    const msg = `Hello Astha Salon, I would like to reserve these ${title} for pickup at Shangrila Arcade:\n${lines}\n\nEstimated Total: ₹${sum.toLocaleString('en-IN')}`;
     return `https://wa.me/${SALON_INFO.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   };
 

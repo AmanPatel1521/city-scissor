@@ -1,5 +1,5 @@
 /**
- * Authentic retail product apothecary catalog stocked at Aastha Salon (Shangrila Arcade)
+ * Authentic retail product apothecary catalog stocked at Astha Salon (Shangrila Arcade)
  * Prices and items reflect the salon's verified Google Business Profile listing.
  */
 export const productCategories = [

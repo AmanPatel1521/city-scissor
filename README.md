@@ -1,6 +1,6 @@
-# Aastha Salon – Blonde, Balayage & Luxury Unisex Studio
+# Astha Salon – Blonde, Balayage & Luxury Unisex Studio
 
-A bespoke, interactive editorial web experience crafted for **Aastha Unisex Salon (આસ્થા યુનિસેક્સ)** at Shangrila Arcade, 100 Feet Anand Nagar Road near Shyamal Cross Road, Jodhpur Village, Ahmedabad.
+A bespoke, interactive editorial web experience crafted for **Astha Unisex Salon (આસ્થા યુનિસેક્સ)** at Shangrila Arcade, 100 Feet Anand Nagar Road near Shyamal Cross Road, Jodhpur Village, Ahmedabad.
 
 ![Ahmedabad City Skyline](public/images/Ahmedabad_City.jpg)
 
@@ -8,13 +8,13 @@ A bespoke, interactive editorial web experience crafted for **Aastha Unisex Salo
 
 ## Highlights & Interactive Concept
 
-Inspired by Aastha Salon's real **black-framed arched doorway**, **deep emerald-teal sanctuary walls**, **warm antique gold accents**, and **illuminated retail apothecary shelf**:
+Inspired by Astha Salon's real **black-framed arched doorway**, **deep emerald-teal sanctuary walls**, **warm antique gold accents**, and **illuminated retail apothecary shelf**:
 
 - **Instant Hero Landing:** Drops visitors straight into the arched emerald-gold sanctuary hero with live IST status and verified Google/Justdial rating badges.
 - **Scrollytelling — "Four Acts of a Glow-Up":** Sticky morphing archway stage on desktop (and fast interactive switcher on mobile) stepping through Diagnosis, Architectural Cut, Blonde/Balayage/Bluetox Alchemy, and Homecare Finish.
-- **Illuminated Retail Apothecary & Ritual Finder:** Authentic catalog of Aastha Salon's stocked formulas (Olaplex, Biotop, Nashi Argan, L’Oréal Professionnel, Schwarzkopf OSiS+, Skeyndor & Jeannot) with live search, category filtering, 1-click Homecare Trio recommendations, and WhatsApp pickup reservations.
+- **Illuminated Retail Apothecary & Ritual Finder:** Authentic catalog of Astha Salon's stocked formulas (Olaplex, Biotop, Nashi Argan, L’Oréal Professionnel, Schwarzkopf OSiS+, Skeyndor & Jeannot) with live search, category filtering, 1-click Homecare Trio recommendations, and WhatsApp pickup reservations.
 - **3D Tilt & Cursor-Tracking Spotlight Cards:** Desktop pointer-tracking emerald-gold glow cards and molten-gold hairline scroll progress indicator (auto-disabled on touch and reduced-motion devices).
-- **Kinetic Typography & Dual Marquee:** Scroll-scrubbed parallax Hero framing `AASTHA SALON` + `આસ્થા યુનિસેક્સ` watermark and dual editorial marquee.
+- **Kinetic Typography & Dual Marquee:** Scroll-scrubbed parallax Hero framing `ASTHA SALON` + `આસ્થા યુનિસેક્સ` watermark and dual editorial marquee.
 - **Interactive Before/After Lookbook:** Accessible pointer-capture & keyboard comparison slider showcasing Bluetox, Balayage, Creative Bob, and Executive Fade transformations.
 - **Artist Collective & Interactive Space Switcher:** Featuring Mrugesh Shishangiya, Bharat, Sagar, Sanjana, and the Shangrila Arcade studio spaces.
 - **Verified Google Reviews & Star Breakdown:** Real guest reviews, topic tags, Justdial rating (`4.7/5`), and transparent Google star distribution (`4.8/5` across `668+` reviews).
@@ -25,7 +25,7 @@ Inspired by Aastha Salon's real **black-framed arched doorway**, **deep emerald-
 
 ## Location & Contact
 
-**Aastha Unisex Salon (આસ્થા યુનિસેક્સ)**  
+**Astha Unisex Salon (આસ્થા યુનિસેક્સ)**  
 Shop No. 9, Ground Floor, Shangrila Arcade,  
 100 Feet Anand Nagar Rd, near Shyamal Cross Road,  
 Jodhpur Village, Ahmedabad, Gujarat 380015  

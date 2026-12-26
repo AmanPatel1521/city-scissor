@@ -131,7 +131,7 @@ export default function ScrollytellingJourney({ onOpenBooking }) {
         <div ref={headerRef} className="flex flex-col items-center text-center mb-12 lg:mb-20">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0d1a18] border border-[#D4AF37]/30 text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-mono font-semibold text-[#F4E295] mb-4">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            The Aastha Ritual
+            The Astha Ritual
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
             Four Acts of a <span className="emerald-gold-text">Glow-Up</span>

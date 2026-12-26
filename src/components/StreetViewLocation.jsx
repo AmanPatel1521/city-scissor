@@ -76,7 +76,7 @@ export default function StreetViewLocation() {
               <div className="absolute inset-0 w-full h-full bg-[#060908]">
                 {loadMap ? (
                   <iframe
-                    title="Aastha Unisex Salon location map at Shangrila Arcade, Shyamal, Ahmedabad"
+                    title="Astha Unisex Salon location map at Shangrila Arcade, Shyamal, Ahmedabad"
                     src={SALON_INFO.mapEmbedUrl}
                     className="w-full h-full border-0"
                     style={{
@@ -105,14 +105,14 @@ export default function StreetViewLocation() {
               <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 z-20 flex items-center gap-3 p-3 sm:px-4 sm:py-3 rounded-2xl pointer-events-none max-w-[calc(100%-1.5rem)] glass-panel">
                 <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#D4AF37]/50 shrink-0 bg-[#0b1816] flex items-center justify-center p-1">
                   <img
-                    src="/aastha-salon-logo.svg"
-                    alt="Aastha Salon Emblem"
+                    src="/astha-salon-logo.svg"
+                    alt="Astha Salon Emblem"
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="text-white text-[11px] sm:text-xs font-bold font-cinzel truncate">
-                    AASTHA UNISEX SALON ({SALON_INFO.gujaratiName})
+                    ASTHA UNISEX SALON ({SALON_INFO.gujaratiName})
                   </p>
                   <p className="text-[9.5px] sm:text-[10.5px] font-mono truncate text-[#F4E295]">
                     Shop 9, Shangrila Arcade, Anand Nagar Rd

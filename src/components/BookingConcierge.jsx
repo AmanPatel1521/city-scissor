@@ -15,7 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import AasthaLogo from './AasthaLogo';
+import AsthaLogo from './AsthaLogo';
 import { audioManager } from '../utils/audioManager';
 
 function buildUpcomingDays(count = 7) {
@@ -130,13 +130,13 @@ export default function BookingConcierge({
 
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Aastha Unisex Salon//Shyamal Ahmedabad//EN
+PRODID:-//Astha Unisex Salon//Shyamal Ahmedabad//EN
 BEGIN:VEVENT
 UID:${bookingPassCode}@asthasalon.in
 DTSTAMP:${fmt(new Date())}
 DTSTART:${fmt(startDt)}
 DTEND:${fmt(endDt)}
-SUMMARY:Appointment at Aastha Salon (Shangrila Arcade)
+SUMMARY:Appointment at Astha Salon (Shangrila Arcade)
 DESCRIPTION:Rituals: ${chosenServices.map((s) => s.title).join(', ')}. Artist: ${
       chosenStylistObj ? chosenStylistObj.name : 'First Available Artist'
     }. Ref: ${bookingPassCode}
@@ -149,7 +149,7 @@ END:VCALENDAR`;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `AasthaSalon-Appointment-${bookingPassCode}.ics`);
+    link.setAttribute('download', `AsthaSalon-Appointment-${bookingPassCode}.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -186,7 +186,7 @@ END:VCALENDAR`;
   ];
 
   const whatsappText = encodeURIComponent(
-    `Hello Aastha Salon! I have requested an appointment.\nPass Code: ${bookingPassCode}\nName: ${guestName}\nRituals: ${chosenServices
+    `Hello Astha Salon! I have requested an appointment.\nPass Code: ${bookingPassCode}\nName: ${guestName}\nRituals: ${chosenServices
       .map((s) => s.title)
       .join(', ')}\nArtist: ${
       chosenStylistObj ? chosenStylistObj.name : 'First Available Artist'
@@ -202,16 +202,16 @@ END:VCALENDAR`;
       className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-2xl overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Aastha Salon Booking Concierge"
+      aria-label="Astha Salon Booking Concierge"
     >
       <div className="animate-fade-modal relative w-full max-w-5xl rounded-2xl sm:rounded-3xl bg-[#091110] border border-[#D4AF37]/42 shadow-[0_30px_100px_rgba(0,0,0,0.98)] overflow-hidden my-auto flex flex-col max-h-[96svh] sm:max-h-[92vh]">
         {/* Header Bar */}
         <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#0d1917] border-b border-[#D4AF37]/25 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <AasthaLogo className="w-8 h-8 sm:w-9 sm:h-9" glow={false} />
+            <AsthaLogo className="w-8 h-8 sm:w-9 sm:h-9" glow={false} />
             <div>
               <h3 className="font-cinzel text-sm sm:text-lg font-bold text-white tracking-wide">
-                Aastha Booking Concierge
+                Astha Booking Concierge
               </h3>
               <span className="text-[10.5px] sm:text-xs text-[#F4E295] font-mono whitespace-nowrap">
                 Shangrila Arcade · 9:30 AM–9 PM
@@ -366,7 +366,7 @@ END:VCALENDAR`;
                         Choose Your Artist
                       </h4>
                       <p className="text-xs sm:text-sm text-[#A6B0AC]">
-                        Request a favourite Aastha specialist or select first available.
+                        Request a favourite Astha specialist or select first available.
                       </p>
                     </div>
 
@@ -505,7 +505,7 @@ END:VCALENDAR`;
                 )}
 
                 {step === 4 && (
-                  <form id="aastha-booking-form" onSubmit={handleFinalizeBooking} className="space-y-4">
+                  <form id="astha-booking-form" onSubmit={handleFinalizeBooking} className="space-y-4">
                     <div>
                       <h4 className="font-cinzel text-xl font-bold text-white mb-1">
                         Guest Details &amp; Care Notes
@@ -724,7 +724,7 @@ END:VCALENDAR`;
                   ) : (
                     <button
                       type="submit"
-                      form="aastha-booking-form"
+                      form="astha-booking-form"
                       className="btn-gold py-3.5 rounded-full text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2"
                     >
                       <Scissors className="w-4 h-4 text-black" />
@@ -784,7 +784,7 @@ END:VCALENDAR`;
                 ) : (
                   <button
                     type="submit"
-                    form="aastha-booking-form"
+                    form="astha-booking-form"
                     className="btn-gold px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
                   >
                     <span>Confirm</span>
@@ -806,7 +806,7 @@ END:VCALENDAR`;
                 Ready for WhatsApp Confirmation
               </span>
               <h3 className="font-cinzel text-xl sm:text-3xl font-bold text-white">
-                See You at Aastha Salon, {guestName}
+                See You at Astha Salon, {guestName}
               </h3>
             </div>
 
@@ -854,7 +854,7 @@ END:VCALENDAR`;
             </div>
 
             <p className="text-xs text-[#A6B0AC] max-w-md mx-auto">
-              Tap below to send your pass straight to Aastha Salon on WhatsApp to lock in your exact time slot.
+              Tap below to send your pass straight to Astha Salon on WhatsApp to lock in your exact time slot.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">

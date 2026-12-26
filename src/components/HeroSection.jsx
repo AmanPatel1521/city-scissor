@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Scissors, ArrowRight, Star, Sparkles } from 'lucide-react';
-import AasthaLogo from './AasthaLogo';
+import AsthaLogo from './AsthaLogo';
 import MagneticButton from './MagneticButton';
 import { SALON_INFO, isSalonOpenNow } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
@@ -117,7 +117,7 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
     { scope: container }
   );
 
-  const word1 = 'AASTHA';
+  const word1 = 'ASTHA';
   const word2 = 'SALON';
 
   return (
@@ -185,7 +185,7 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           {...crestTilt}
           className="inline-flex items-center gap-2.5 pill-status bg-[#0b1715]/90 border border-[#D4AF37]/38 shadow-[0_0_28px_rgba(15,58,52,0.45)] mb-6 sm:mb-8 max-w-[94vw] transition-transform"
         >
-          <AasthaLogo className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" glow={false} />
+          <AsthaLogo className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" glow={false} />
           <span className="text-[9.5px] xs:text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.22em] text-[#F4E295] font-mono font-semibold truncate sm:whitespace-normal">
             {SALON_INFO.address.badge}
           </span>
