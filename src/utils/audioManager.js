@@ -1,35 +1,119 @@
 // Web Audio API Sound Synthesizer for Scissor Snips, UI Clicks, and Ambient Lounge Music
 
+const UNLOCK_EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
+
 class SalonAudioManager {
   constructor() {
     this.ctx = null;
     this.isMuted = false;
     this.isPlayingAmbient = false;
-    this.hasUnlocked = false;
     this.ambientTimer = null;
     this.ambientNodes = [];
     this.masterGain = null;
+    this.listeners = new Set();
+    this.gestureHandlersBound = false;
+    this._justUnlockedAt = 0;
 
     if (typeof window !== 'undefined') {
-      const handleInitialUnlock = async () => {
-        if (this.hasUnlocked) return;
-        this.hasUnlocked = true;
-        await this.ensureContextRunning();
-        if (!this.isMuted) {
-          this.playAmbientLounge();
+      this._handleGestureUnlock = () => {
+        if (this.isMuted) {
+          this.unbindUnlockListeners();
+          return;
+        }
+        const ctx = this.getOrCreateContext();
+        if (!ctx) return;
+
+        // Call resume() synchronously inside the gesture handler (required for iOS Safari)
+        if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+          const p = ctx.resume();
+          if (p && typeof p.then === 'function') {
+            p.then(() => this._afterContextAttempt()).catch(() => this._notify());
+          }
+        } else {
+          this._afterContextAttempt();
         }
       };
 
-      // One-time unlock on first real user gesture (respects browser autoplay policy)
-      const events = ['mousedown', 'pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel'];
-      events.forEach(evt => {
-        window.addEventListener(evt, handleInitialUnlock, { passive: true, capture: true, once: true });
-      });
+      this.bindUnlockListeners();
+      // Attempt autoplay immediately on load (succeeds on browsers/origins where autoplay is allowed)
+      this.tryAutoStart();
+    }
+  }
+
+  getPlaybackState() {
+    if (this.isMuted) return 'muted';
+    if (this.ctx && this.ctx.state === 'running') return 'playing';
+    return 'awaiting';
+  }
+
+  subscribe(cb) {
+    this.listeners.add(cb);
+    cb(this.getPlaybackState());
+    return () => this.listeners.delete(cb);
+  }
+
+  _notify() {
+    const state = this.getPlaybackState();
+    this.listeners.forEach((cb) => {
+      try {
+        cb(state);
+      } catch {}
+    });
+  }
+
+  bindUnlockListeners() {
+    if (typeof window === 'undefined' || this.gestureHandlersBound) return;
+    this.gestureHandlersBound = true;
+    // Keep listeners attached until AudioContext actually enters 'running'
+    // (never lock out future clicks if an earlier gesture was rejected by autoplay policy)
+    UNLOCK_EVENTS.forEach((evt) => {
+      window.addEventListener(evt, this._handleGestureUnlock, { passive: true, capture: true });
+    });
+  }
+
+  unbindUnlockListeners() {
+    if (typeof window === 'undefined' || !this.gestureHandlersBound) return;
+    this.gestureHandlersBound = false;
+    UNLOCK_EVENTS.forEach((evt) => {
+      window.removeEventListener(evt, this._handleGestureUnlock, { capture: true });
+    });
+  }
+
+  _afterContextAttempt() {
+    if (this.ctx && this.ctx.state === 'running') {
+      if (this.gestureHandlersBound) {
+        this._justUnlockedAt = performance.now();
+      }
+      this.unbindUnlockListeners();
+      if (!this.isMuted && !this.isPlayingAmbient) {
+        this.playAmbientLounge();
+      }
+    }
+    this._notify();
+  }
+
+  tryAutoStart() {
+    if (this.isMuted || typeof window === 'undefined') return;
+    const ctx = this.getOrCreateContext();
+    if (!ctx) return;
+
+    if (ctx.state === 'running') {
+      this._afterContextAttempt();
+      return;
+    }
+
+    try {
+      const p = ctx.resume();
+      if (p && typeof p.then === 'function') {
+        p.then(() => this._afterContextAttempt()).catch(() => this._notify());
+      }
+    } catch {
+      this._notify();
     }
   }
 
   getOrCreateContext() {
-    if (!this.ctx) {
+    if (!this.ctx && typeof window !== 'undefined') {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (AudioContext) {
         this.ctx = new AudioContext();
@@ -38,9 +122,16 @@ class SalonAudioManager {
         this.masterGain.connect(this.ctx.destination);
 
         this.ctx.onstatechange = () => {
-          if (this.ctx && this.ctx.state === 'running' && !this.isMuted && !this.isPlayingAmbient) {
-            this.playAmbientLounge();
+          if (this.ctx && this.ctx.state === 'running') {
+            this.unbindUnlockListeners();
+            if (!this.isMuted && !this.isPlayingAmbient) {
+              this.playAmbientLounge();
+            }
+          } else if (!this.isMuted) {
+            // Re-arm gesture unlock if iOS/Android suspends audio after tab switch
+            this.bindUnlockListeners();
           }
+          this._notify();
         };
       }
     }
@@ -51,11 +142,12 @@ class SalonAudioManager {
     const ctx = this.getOrCreateContext();
     if (!ctx) return;
 
-    if (ctx.state === 'suspended') {
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
       try {
         await ctx.resume();
-      } catch (e) {}
+      } catch {}
     }
+    this._afterContextAttempt();
   }
 
   init() {
@@ -66,10 +158,9 @@ class SalonAudioManager {
   unmute() {
     this.isMuted = false;
     const ctx = this.getOrCreateContext();
-    if (!ctx) return true;
-
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+    if (!ctx) {
+      this._notify();
+      return true;
     }
 
     if (this.masterGain) {
@@ -77,41 +168,54 @@ class SalonAudioManager {
       this.masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
     }
 
-    this.playAmbientLounge();
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      this.bindUnlockListeners();
+      const p = ctx.resume();
+      if (p && typeof p.then === 'function') {
+        p.then(() => this._afterContextAttempt()).catch(() => this._notify());
+      }
+    } else {
+      this._afterContextAttempt();
+    }
+
+    this._notify();
     return true;
   }
 
   // Mute audio explicitly
   mute() {
     this.isMuted = true;
+    this.unbindUnlockListeners();
     const ctx = this.getOrCreateContext();
     if (this.masterGain && ctx) {
       this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
       this.masterGain.gain.setValueAtTime(0, ctx.currentTime);
     }
     this.stopAmbientLounge();
+    this._notify();
     return false;
   }
 
-  // Robust Toggle Mute
+  // Smart toggle: if audio is conceptually ON but still browser-locked (or just unlocked
+  // by this very tap), keep it ON and play instead of requiring Off -> On
   toggleMute() {
-    if (this.isMuted) {
+    const justUnlocked = performance.now() - this._justUnlockedAt < 250;
+    if (this.isMuted || this.getPlaybackState() === 'awaiting' || justUnlocked) {
       return this.unmute();
-    } else {
-      return this.mute();
     }
+    return this.mute();
   }
 
-  // Realistic, Crisp, Loud Metallic Scissor "SCHIK-SNIP!" Sound Synthesis
+  // Realistic, Crisp, Metallic Scissor "SCHIK-SNIP!" Sound Synthesis
   async playScissorSnip(pitch = 1.0) {
     if (this.isMuted) return;
     const ctx = this.getOrCreateContext();
     if (!ctx) return;
 
-    if (ctx.state === 'suspended') {
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
       try {
         await ctx.resume();
-      } catch (e) {}
+      } catch {}
     }
 
     try {
@@ -179,8 +283,7 @@ class SalonAudioManager {
 
       osc2.start(now);
       osc2.stop(now + 0.06);
-
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -191,10 +294,10 @@ class SalonAudioManager {
     const ctx = this.getOrCreateContext();
     if (!ctx) return;
 
-    if (ctx.state === 'suspended') {
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
       try {
         await ctx.resume();
-      } catch (e) {}
+      } catch {}
     }
 
     try {
@@ -214,7 +317,7 @@ class SalonAudioManager {
 
       osc.start(now);
       osc.stop(now + 0.04);
-    } catch (e) {
+    } catch {
       // ignore
     }
   }
@@ -229,10 +332,10 @@ class SalonAudioManager {
     this.ambientNodes = [];
 
     const chordFrequencies = [
-      [185.00, 277.18, 369.99, 440.00, 523.25], // F#m9
-      [146.83, 220.00, 293.66, 369.99, 440.00], // Dmaj9
-      [220.00, 277.18, 329.63, 440.00, 554.37], // Aadd9
-      [138.59, 207.65, 277.18, 329.63, 415.30]  // C#m7
+      [185.0, 277.18, 369.99, 440.0, 523.25], // F#m9
+      [146.83, 220.0, 293.66, 369.99, 440.0], // Dmaj9
+      [220.0, 277.18, 329.63, 440.0, 554.37], // Aadd9
+      [138.59, 207.65, 277.18, 329.63, 415.3], // C#m7
     ];
 
     let chordIndex = 0;
@@ -284,10 +387,10 @@ class SalonAudioManager {
       clearTimeout(this.ambientTimer);
       this.ambientTimer = null;
     }
-    this.ambientNodes.forEach(node => {
+    this.ambientNodes.forEach((node) => {
       try {
         node.stop();
-      } catch (e) {}
+      } catch {}
     });
     this.ambientNodes = [];
   }

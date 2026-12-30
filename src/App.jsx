@@ -26,8 +26,10 @@ export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedServiceId, setSelectedServiceId] = useState('hc-creative-bob');
   const [selectedStylistId, setSelectedStylistId] = useState('any');
-  const [isAudioActive, setIsAudioActive] = useState(true);
+  const [audioState, setAudioState] = useState(() => audioManager.getPlaybackState());
   const [enableDesktopSilk, setEnableDesktopSilk] = useState(false);
+
+  useEffect(() => audioManager.subscribe(setAudioState), []);
 
   // Wait for both Hero DOM mount AND async main stylesheet before parting Option D doors
   useEffect(() => {
@@ -69,14 +71,7 @@ export default function App() {
   }, []);
 
   const handleToggleAudio = () => {
-    const nextState = !isAudioActive;
-    if (nextState) {
-      audioManager.unmute();
-    } else {
-      audioManager.mute();
-    }
-    setIsAudioActive(nextState);
-    return nextState;
+    return audioManager.toggleMute();
   };
 
   const handleOpenBooking = (serviceId = null, stylistId = null) => {
@@ -102,7 +97,8 @@ export default function App() {
       {/* Glassmorphic Navigation Bar */}
       <Navbar
         onOpenBooking={() => handleOpenBooking()}
-        isAudioActive={isAudioActive}
+        isAudioActive={audioState !== 'muted'}
+        isAudioAwaiting={audioState === 'awaiting'}
         onToggleAudio={handleToggleAudio}
       />
 

@@ -5,7 +5,7 @@ import MagneticButton from './MagneticButton';
 import { SALON_INFO, isSalonOpenNow, getSalonLocalTime } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
 
-export default function Navbar({ onOpenBooking, isAudioActive, onToggleAudio }) {
+export default function Navbar({ onOpenBooking, isAudioActive, isAudioAwaiting = false, onToggleAudio }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(() => getSalonLocalTime());
@@ -125,18 +125,36 @@ export default function Navbar({ onOpenBooking, isAudioActive, onToggleAudio }) 
               const active = onToggleAudio();
               if (active) audioManager.playScissorSnip(1.05);
             }}
-            className={`w-10 h-10 rounded-full border transition-all flex items-center justify-center cursor-pointer shrink-0 ${
+            className={`relative w-10 h-10 rounded-full border transition-all flex items-center justify-center cursor-pointer shrink-0 ${
               isAudioActive
                 ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#F4E295] shadow-[0_0_15px_rgba(212,175,55,0.28)]'
                 : 'border-white/10 bg-white/5 text-[#A6B0AC] hover:text-white hover:border-white/25'
             }`}
-            title={isAudioActive ? 'Mute sound' : 'Enable sound'}
-            aria-label={isAudioActive ? 'Mute sound' : 'Enable sound'}
+            title={
+              !isAudioActive
+                ? 'Enable sound'
+                : isAudioAwaiting
+                ? 'Tap to start lounge audio'
+                : 'Mute sound'
+            }
+            aria-label={
+              !isAudioActive
+                ? 'Enable sound'
+                : isAudioAwaiting
+                ? 'Tap to start lounge audio'
+                : 'Mute sound'
+            }
           >
             {isAudioActive ? (
               <Volume2 className="w-4 h-4 text-[#D4AF37]" />
             ) : (
               <VolumeX className="w-4 h-4" />
+            )}
+            {isAudioActive && isAudioAwaiting && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#F4E295] border border-[#060808] animate-pulse"
+              />
             )}
           </button>
 
