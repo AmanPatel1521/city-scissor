@@ -129,9 +129,12 @@ export default function ArchwayPortal() {
         >
           <img
             ref={imgRef}
-            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80"
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=1080&q=72"
+            srcSet="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=640&q=70 640w, https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=1080&q=72 1080w, https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=1440&q=74 1440w"
+            sizes="100vw"
             alt="Inside Astha Salon sanctuary at Shangrila Arcade"
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover will-change-transform"
             style={{
               filter: 'brightness(0.62) contrast(1.08) saturate(0.95)',

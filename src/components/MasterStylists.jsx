@@ -48,6 +48,7 @@ function StylistCard({ stylist, delay = 0, onSelectStylist }) {
             src={stylist.avatar}
             alt={stylist.name}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-top transition-transform duration-700"
             style={{
               filter: 'brightness(0.86)',

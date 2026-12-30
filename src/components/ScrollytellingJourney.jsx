@@ -177,6 +177,7 @@ export default function ScrollytellingJourney({ onOpenBooking }) {
                 src={active.image}
                 alt={active.title}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700"
               />
               <div
@@ -241,6 +242,7 @@ export default function ScrollytellingJourney({ onOpenBooking }) {
                     src={ch.image}
                     alt={ch.title}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out"
                     style={{
                       opacity: idx === activeIdx ? 1 : 0,

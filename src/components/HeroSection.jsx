@@ -1,7 +1,4 @@
 import React, { useRef, useState, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { Scissors, ArrowRight, Star, Sparkles } from 'lucide-react';
 import AsthaLogo from './AsthaLogo';
 import MagneticButton from './MagneticButton';
@@ -9,17 +6,8 @@ import { SALON_INFO, isSalonOpenNow } from '../data/salonInfo';
 import { audioManager } from '../utils/audioManager';
 import { useTilt3D } from '../hooks/useTilt3D';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function HeroSection({ onOpenBooking, onExploreServices }) {
   const container = useRef(null);
-  const word1Ref = useRef([]);
-  const word2Ref = useRef([]);
-  const subtitleRef = useRef(null);
-  const buttonsRef = useRef(null);
-  const crestRef = useRef(null);
-  const quoteRef = useRef(null);
-  const proofRef = useRef(null);
   const bg1Ref = useRef(null);
   const bg2Ref = useRef(null);
   const archRef = useRef(null);
@@ -31,91 +19,39 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
     return () => clearInterval(id);
   }, []);
 
-  useGSAP(
-    () => {
-      const isMobile = window.innerWidth < 768;
+  // Lightweight desktop-only rAF scroll parallax (replaces 108 kB GSAP/ScrollTrigger chunk)
+  useEffect(() => {
+    if (window.innerWidth < 768) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      gsap.to(bg1Ref.current, {
-        scale: 1.12,
-        duration: 8,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-      });
-      gsap.to(bg2Ref.current, {
-        scale: 1.16,
-        rotation: 8,
-        duration: 11,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-      });
+    let raf = null;
+    const update = () => {
+      raf = null;
+      const el = container.current;
+      if (!el) return;
+      const total = Math.max(1, el.offsetHeight);
+      const p = Math.max(0, Math.min(1, window.scrollY / total));
+      if (bg1Ref.current) {
+        bg1Ref.current.style.transform = `translate3d(-50%, calc(-50% + ${(p * 140).toFixed(1)}px), 0)`;
+      }
+      if (bg2Ref.current) {
+        bg2Ref.current.style.transform = `translate3d(-50%, calc(-50% - ${(p * 110).toFixed(1)}px), 0)`;
+      }
+      if (archRef.current) {
+        archRef.current.style.transform = `translate3d(-50%, calc(-46% + ${(p * 56).toFixed(1)}px), 0) scale(${(1 + p * 0.04).toFixed(3)})`;
+      }
+    };
 
-      gsap.set(
-        [
-          crestRef.current,
-          ...word1Ref.current,
-          ...word2Ref.current,
-          subtitleRef.current,
-          quoteRef.current,
-          proofRef.current,
-          buttonsRef.current,
-        ],
-        { opacity: 1, y: 0, x: 0 }
-      );
+    const onScroll = () => {
+      if (raf === null) raf = requestAnimationFrame(update);
+    };
 
-      if (isMobile) return;
-
-      gsap.to(bg1Ref.current, {
-        y: 180,
-        scrollTrigger: {
-          trigger: container.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.to(bg2Ref.current, {
-        y: -140,
-        scrollTrigger: {
-          trigger: container.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.to(archRef.current, {
-        y: 65,
-        scale: 1.04,
-        scrollTrigger: {
-          trigger: container.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0 });
-      tl.from(crestRef.current, { y: -12, duration: 0.45 })
-        .from(
-          word1Ref.current,
-          { y: (i) => (i % 2 === 0 ? -18 : 18), duration: 0.5, stagger: 0.03 },
-          '-=0.35'
-        )
-        .from(
-          word2Ref.current,
-          { y: (i) => (i % 2 === 0 ? 18 : -18), duration: 0.5, stagger: 0.03 },
-          '-=0.4'
-        )
-        .from(subtitleRef.current, { y: 10, duration: 0.4 }, '-=0.3')
-        .from(quoteRef.current, { y: 10, duration: 0.4 }, '-=0.3')
-        .from(buttonsRef.current, { y: 10, duration: 0.4 }, '-=0.25')
-        .from(proofRef.current, { y: 8, duration: 0.35 }, '-=0.2');
-    },
-    { scope: container }
-  );
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const word1 = 'ASTHA';
   const word2 = 'SALON';
@@ -129,17 +65,23 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           'radial-gradient(ellipse at 50% 25%, rgba(15,58,52,0.42) 0%, rgba(6,8,8,1) 66%)',
       }}
     >
-      {/* Atmospheric Emerald / Gold Orbs & Architectural Archway Backdrop */}
+      {/* Atmospheric Emerald / Gold Radial Glows (zero blur-filter GPU pass on mobile) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
           ref={bg1Ref}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full blur-[170px]"
-          style={{ background: 'rgba(19, 78, 70, 0.34)' }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] rounded-full hero-orb-a"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(19,78,70,0.42) 0%, rgba(19,78,70,0.16) 42%, transparent 72%)',
+          }}
         />
         <div
           ref={bg2Ref}
-          className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full blur-[160px]"
-          style={{ background: 'rgba(212, 175, 55, 0.11)' }}
+          className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full hero-orb-b"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(212,175,55,0.16) 0%, rgba(212,175,55,0.05) 45%, transparent 72%)',
+          }}
         />
 
         {/* Monumental Arched Sanctuary Portal echoing Shangrila Arcade doorway */}
@@ -181,7 +123,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
       <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center justify-center text-center my-auto w-full">
         {/* 1. Location & Live Open Pill */}
         <div
-          ref={crestRef}
           {...crestTilt}
           className="inline-flex items-center gap-2.5 pill-status bg-[#0b1715]/90 border border-[#D4AF37]/38 shadow-[0_0_28px_rgba(15,58,52,0.45)] mb-6 sm:mb-8 max-w-[94vw] transition-transform"
         >
@@ -208,7 +149,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
               {word1.split('').map((char, index) => (
                 <span
                   key={index}
-                  ref={(el) => (word1Ref.current[index] = el)}
                   className="inline-block text-white hover:text-[#9CE2D5] transition-colors duration-300"
                 >
                   {char}
@@ -219,7 +159,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
               {word2.split('').map((char, index) => (
                 <span
                   key={index}
-                  ref={(el) => (word2Ref.current[index] = el)}
                   className="inline-block gold-gradient-text"
                 >
                   {char}
@@ -229,7 +168,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
           </h1>
 
           <p
-            ref={subtitleRef}
             className="text-[10px] xs:text-[10.5px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[#D9929D] font-mono mt-3 font-semibold text-center mx-auto flex items-center gap-2"
           >
             <Sparkles className="w-3 h-3 text-[#D4AF37]" />
@@ -240,7 +178,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
 
         {/* 3. Signature Brand Quote */}
         <p
-          ref={quoteRef}
           className="font-cormorant text-lg xs:text-xl sm:text-2xl md:text-[26px] italic text-[#DCE2DF] max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed font-light text-center px-4"
         >
           &ldquo;{SALON_INFO.subTagline}&rdquo;
@@ -248,7 +185,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
 
         {/* 4. Centered Luxury CTAs */}
         <div
-          ref={buttonsRef}
           className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mx-auto w-full max-w-[320px] sm:max-w-none px-2 mb-6 sm:mb-7"
         >
           <MagneticButton
@@ -276,7 +212,6 @@ export default function HeroSection({ onOpenBooking, onExploreServices }) {
 
         {/* 5. Live Social Proof Micro-Strip */}
         <div
-          ref={proofRef}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] font-mono"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d1816]/85 border border-white/10">

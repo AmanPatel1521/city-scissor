@@ -14,7 +14,9 @@ const SPACES = [
     desc: 'Tall black-framed arched glass doors open into deep emerald-teal walls, vertical backlit mirrors, and sculpted leather chairs calibrated for natural colour accuracy.',
     highlights: ['True-daylight mirror glow', 'Arched doorway sanctuary', 'Precision cutting stations'],
     image:
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=640&q=70',
+    imageSrcSet:
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=640&q=70 640w, https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=1080&q=72 1080w',
     accent: '#D4AF37',
     bg: 'linear-gradient(145deg, #0f221f 0%, #09100f 100%)',
     icon: Sparkles,
@@ -27,7 +29,9 @@ const SPACES = [
     desc: 'Plush reclining shampoo chairs designed for deep-conditioning masks, Bluetox & Nanoplastia rinses, and pressure-point head massages that melt away city fatigue.',
     highlights: ['Reclining ergonomic basins', 'Head massage therapy', 'Bluetox & Nanoplastia care'],
     image:
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&fm=webp&w=640&q=70',
+    imageSrcSet:
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&fm=webp&w=640&q=70 640w, https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&fm=webp&w=1080&q=72 1080w',
     accent: '#9CE2D5',
     bg: 'linear-gradient(145deg, #0d2625 0%, #081010 100%)',
     icon: Droplets,
@@ -40,7 +44,9 @@ const SPACES = [
     desc: 'A quiet, hygienic cabin dedicated to European Skeyndor & Jeannot clinical facials, gentle corrective brow threading, and sensitive-skin patch care.',
     highlights: ['Ring-light brow precision', 'Skeyndor & Jeannot rituals', 'Sanitised single-use hygiene'],
     image:
-      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&fm=webp&w=640&q=70',
+    imageSrcSet:
+      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&fm=webp&w=640&q=70 640w, https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&fm=webp&w=1080&q=72 1080w',
     accent: '#D9929D',
     bg: 'linear-gradient(145deg, #1d1518 0%, #0b0e0e 100%)',
     icon: ShieldCheck,
@@ -53,7 +59,9 @@ const SPACES = [
     desc: 'Explore verified originals from Olaplex, Biotop, Nashi Argan, L’Oréal Professionnel, Schwarzkopf OSiS+, Skeyndor, and Jeannot — open to inspect anytime.',
     highlights: ['Direct salon MRP transparency', 'Verified authentic batches', 'Custom 3-step homecare trios'],
     image:
-      'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&fm=webp&w=640&q=70',
+    imageSrcSet:
+      'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&fm=webp&w=640&q=70 640w, https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&fm=webp&w=1080&q=72 1080w',
     accent: '#F4E295',
     bg: 'linear-gradient(145deg, #191d14 0%, #090e0d 100%)',
     icon: ShoppingBag,
@@ -173,8 +181,11 @@ export default function VIPTourExperience({ onOpenBooking }) {
                   <div className="lg:col-span-6 relative h-[220px] sm:h-[290px] lg:h-auto overflow-hidden bg-[#081210]">
                     <img
                       src={space.image}
+                      srcSet={space.imageSrcSet}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       alt={space.title}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       style={{ filter: 'brightness(0.78) contrast(1.06)' }}
                     />

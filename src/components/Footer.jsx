@@ -11,8 +11,8 @@ const instaImages = [
   '/images/bob_after.webp',
   '/images/botox_after.webp',
   '/images/fade_haircut_after.webp',
-  'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=300&q=80',
+  'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&fm=webp&w=240&h=240&q=68',
+  'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&fm=webp&w=240&h=240&q=68',
 ];
 
 export default function Footer({ onOpenBooking }) {

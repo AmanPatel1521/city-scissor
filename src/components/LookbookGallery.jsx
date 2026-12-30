@@ -123,6 +123,7 @@ export default function LookbookGallery({ onOpenBooking }) {
               src={currentTrans.afterImg}
               alt={`${currentTrans.title} — After`}
               loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
             <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 px-3 py-1.5 rounded-full bg-[#060908]/90 backdrop-blur-md border border-[#D4AF37]">
@@ -140,6 +141,7 @@ export default function LookbookGallery({ onOpenBooking }) {
                 src={currentTrans.beforeImg}
                 alt={`${currentTrans.title} — Before`}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 px-3 py-1.5 rounded-full bg-[#060908]/90 backdrop-blur-md border border-white/20">

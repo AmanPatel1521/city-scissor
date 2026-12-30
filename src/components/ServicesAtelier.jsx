@@ -4,7 +4,6 @@ import { serviceCategories, servicesData } from '../data/servicesData';
 import { audioManager } from '../utils/audioManager';
 import { useGSAPReveal } from '../hooks/useGSAPReveal';
 import { useTilt3D } from '../hooks/useTilt3D';
-import { animate, stagger } from 'animejs';
 
 // Local fast WebP transformation previews mapped to service categories
 const CATEGORY_PREVIEW_MAP = {
@@ -15,12 +14,12 @@ const CATEGORY_PREVIEW_MAP = {
   skin: { image: '/images/botox_after.webp', label: 'Clinical Radiance Care' },
 };
 
-function ServiceCard({ service, cardRef, onSelectService, onOpenBooking, onHoverStart, onHoverEnd }) {
+function ServiceCard({ service, index, onSelectService, onOpenBooking, onHoverStart, onHoverEnd }) {
   const tilt = useTilt3D(4);
   return (
     <div
-      ref={cardRef}
-      className="service-card-wrapper h-full flex flex-col will-change-transform"
+      className="service-card-wrapper service-card-enter h-full flex flex-col will-change-transform"
+      style={{ animationDelay: `${Math.min(index * 40, 320)}ms` }}
     >
       <div
         {...tilt}
@@ -132,8 +131,6 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
   const peekRef = useRef(null);
   const headerRef = useGSAPReveal('up', 0);
   const gridRef = useRef(null);
-  const cardRefs = useRef([]);
-  cardRefs.current = [];
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches;
@@ -141,39 +138,10 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
     setCanPeek(fine && !reduced);
   }, []);
 
-  const addToRefs = (el) => {
-    if (el && !cardRefs.current.includes(el)) {
-      cardRefs.current.push(el);
-    }
-  };
-
   const filtered =
     activeCategory === 'all'
       ? servicesData
       : servicesData.filter((s) => s.category === activeCategory);
-
-  useEffect(() => {
-    const cards = cardRefs.current;
-    if (!cards.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cards.forEach((c) => {
-        c.style.opacity = '1';
-        c.style.transform = 'none';
-      });
-      return;
-    }
-
-    try {
-      animate(cards, {
-        translateY: [24, 0],
-        opacity: [0.35, 1],
-        scale: [0.985, 1],
-        delay: stagger(45, { start: 10 }),
-        ease: 'outExpo',
-        duration: 500,
-      });
-    } catch {}
-  }, [activeCategory, filtered.length]);
 
   const handleGridMove = (e) => {
     if (!canPeek || !peekRef.current) return;
@@ -277,11 +245,11 @@ export default function ServicesAtelier({ onSelectService, onOpenBooking }) {
         </div>
 
         {/* Service Cards Grid */}
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {filtered.map((service) => (
+        <div key={activeCategory} ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {filtered.map((service, idx) => (
             <ServiceCard
               key={service.id}
-              cardRef={addToRefs}
+              index={idx}
               service={service}
               onSelectService={onSelectService}
               onOpenBooking={onOpenBooking}
