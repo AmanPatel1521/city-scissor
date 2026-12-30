@@ -43,10 +43,368 @@
         min-height: 100%;
         overflow-x: clip;
       }
+
+      /* === Frame-0 Dual-Script Ink + Archway Loader (Option D) === */
+      #astha-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        overflow: hidden;
+        pointer-events: auto;
+        background: transparent;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #astha-loader.al-open {
+        pointer-events: none;
+      }
+      .al-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50.6%;
+        will-change: transform;
+        transition: transform 0.88s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      .al-panel-l {
+        left: 0;
+        background: radial-gradient(circle at 100% 44%, #123e36 0%, #071311 58%, #050707 100%);
+        border-right: 1px solid rgba(212, 175, 55, 0.2);
+      }
+      .al-panel-r {
+        right: 0;
+        background: radial-gradient(circle at 0% 44%, #123e36 0%, #071311 58%, #050707 100%);
+      }
+      #astha-loader.al-open .al-panel-l {
+        transform: translate3d(-102%, 0, 0);
+      }
+      #astha-loader.al-open .al-panel-r {
+        transform: translate3d(102%, 0, 0);
+      }
+
+      .al-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      /* Sanctuary Archway hairline frame */
+      .al-arch {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: clamp(238px, 68vw, 336px);
+        height: clamp(326px, 56svh, 456px);
+        transform: translate(-50%, -50%);
+        border-radius: 999px 999px 10px 10px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        background: linear-gradient(180deg, rgba(19, 70, 62, 0.14) 0%, rgba(6, 8, 8, 0) 68%);
+        box-shadow: inset 0 1px 0 rgba(244, 226, 149, 0.2);
+        pointer-events: none;
+        transition: opacity 0.38s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .al-arch::before {
+        content: "";
+        position: absolute;
+        inset: 11px;
+        border-radius: 999px 999px 6px 6px;
+        border: 1px solid rgba(156, 226, 213, 0.12);
+      }
+      .al-jewel {
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        width: 7px;
+        height: 7px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: #C95B6B;
+        border: 1.5px solid #F4E295;
+        box-shadow: 0 0 12px rgba(201, 91, 107, 0.75);
+      }
+      #astha-loader.al-open .al-arch {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      /* Stage 1: Gujarati ink-fill wordmark */
+      .al-gu {
+        position: relative;
+        z-index: 2;
+        transition: opacity 0.42s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .al-gu-svg {
+        width: clamp(210px, 58vw, 310px);
+        height: auto;
+        overflow: visible;
+        display: block;
+      }
+      .al-gu-text {
+        font-family: "Kohinoor Gujarati", "Gujarati Sangam MN", "Noto Sans Gujarati", "Nirmala UI", "Shruti", serif;
+        font-size: 74px;
+        font-weight: 700;
+      }
+      #astha-loader.al-morph .al-gu {
+        opacity: 0;
+        transform: translate3d(0, -16px, 0) scale(0.97);
+      }
+
+      /* Stage 2: English serif split words */
+      .al-en {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        pointer-events: none;
+        transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #astha-loader.al-morph .al-en {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      .al-word-top,
+      .al-word-bot {
+        font-family: "Cinzel", Georgia, "Times New Roman", serif;
+        will-change: transform, opacity;
+        transition: transform 0.86s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.52s ease 0.22s;
+      }
+      .al-word-top {
+        font-size: clamp(2.15rem, 8.5vw, 3.6rem);
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+        line-height: 1.05;
+        background: linear-gradient(135deg, #FFF8DC 0%, #F4E295 45%, #D4AF37 82%, #9A7B20 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .al-word-bot {
+        font-size: clamp(0.95rem, 3.2vw, 1.35rem);
+        font-weight: 600;
+        letter-spacing: 0.48em;
+        padding-left: 0.48em;
+        color: #E8E2D2;
+      }
+      #astha-loader.al-open .al-word-top {
+        transform: translate3d(-115%, 0, 0);
+        opacity: 0;
+      }
+      #astha-loader.al-open .al-word-bot {
+        transform: translate3d(115%, 0, 0);
+        opacity: 0;
+      }
+
+      /* Footer hairline & Ahmedabad subtitle */
+      .al-meta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(1.75rem, env(safe-area-inset-bottom, 0px));
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        transition: opacity 0.32s ease;
+      }
+      .al-sub {
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: rgba(244, 226, 149, 0.76);
+        padding-left: 0.26em;
+      }
+      .al-track {
+        width: min(168px, 46vw);
+        height: 1.5px;
+        border-radius: 99px;
+        overflow: hidden;
+        background: rgba(244, 226, 149, 0.14);
+      }
+      .al-bar {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #9A7B20 0%, #F4E295 55%, #FFF8DC 100%);
+      }
+      #astha-loader.al-open .al-meta {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .al-panel, .al-arch, .al-gu, .al-en, .al-word-top, .al-word-bot, .al-meta {
+          transition-duration: 0.25s !important;
+        }
+        #astha-loader.al-open {
+          opacity: 0;
+          transition: opacity 0.28s ease;
+        }
+        #astha-loader.al-open .al-panel-l,
+        #astha-loader.al-open .al-panel-r,
+        #astha-loader.al-open .al-word-top,
+        #astha-loader.al-open .al-word-bot {
+          transform: none !important;
+        }
+      }
     </style>
   </head>
   <body class="bg-[#060808] text-[#F7F5F0] antialiased selection:bg-[#D4AF37] selection:text-black">
+    <!-- Frame-0 Dual-Script Ink + Archway Loader (removed from DOM after split reveal) -->
+    <div id="astha-loader" aria-hidden="true">
+      <div class="al-panel al-panel-l"></div>
+      <div class="al-panel al-panel-r"></div>
+      <div class="al-center">
+        <div class="al-arch"><span class="al-jewel"></span></div>
+
+        <div class="al-gu">
+          <svg viewBox="0 0 360 120" class="al-gu-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="alInkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#B89328" />
+                <stop offset="32%" stop-color="#F4E295" />
+                <stop offset="52%" stop-color="#FFF8DC" />
+                <stop offset="78%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#9A7B20" />
+              </linearGradient>
+              <clipPath id="alInkClip">
+                <rect id="alInkRect" x="-10" y="128" width="380" height="160" />
+              </clipPath>
+            </defs>
+            <text x="180" y="82" text-anchor="middle" class="al-gu-text" fill="none" stroke="rgba(244,226,149,0.36)" stroke-width="1.4">આસ્થા</text>
+            <text x="180" y="82" text-anchor="middle" class="al-gu-text" fill="url(#alInkGrad)" clip-path="url(#alInkClip)">આસ્થા</text>
+          </svg>
+        </div>
+
+        <div class="al-en">
+          <div class="al-word-top">ASTHA</div>
+          <div class="al-word-bot">SALON</div>
+        </div>
+
+        <div class="al-meta">
+          <span class="al-sub">Shyamal · Ahmedabad</span>
+          <div class="al-track"><div id="alBar" class="al-bar"></div></div>
+        </div>
+      </div>
+    </div>
+
     <div id="root"></div>
+
+    <script>
+      (function () {
+        var el = document.getElementById('astha-loader');
+        var rect = document.getElementById('alInkRect');
+        var bar = document.getElementById('alBar');
+        if (!el || !rect) return;
+
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var start = performance.now();
+        var progress = 0;
+        var isReady = false;
+        var morphing = false;
+        var opened = false;
+        var raf = 0;
+
+        function setVisual(p) {
+          var clamped = p < 0 ? 0 : p > 1 ? 1 : p;
+          // Fill range from y=128 (below baseline) up to y=-18 (above tallest Gujarati matra)
+          var y = 128 - clamped * 146;
+          rect.setAttribute('y', y.toFixed(1));
+          if (bar) {
+            bar.style.transform = 'scaleX(' + clamped.toFixed(3) + ')';
+          }
+        }
+
+        function finishReveal() {
+          if (opened) return;
+          opened = true;
+          if (raf) cancelAnimationFrame(raf);
+          setVisual(1);
+          el.classList.add('al-open');
+          setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, reduced ? 320 : 980);
+        }
+
+        function beginMorph() {
+          if (morphing || opened) return;
+          morphing = true;
+          setVisual(1);
+          el.classList.add('al-morph');
+          setTimeout(finishReveal, reduced ? 120 : 480);
+        }
+
+        function tick(now) {
+          if (morphing || opened) return;
+          var elapsed = now - start;
+
+          if (!isReady) {
+            // Smooth asymptotic climb while bundles download (never stalls, never hits 100% prematurely)
+            var target = elapsed < 1400
+              ? 0.84 * (1 - Math.pow(1 - elapsed / 1400, 2.2))
+              : 0.84 + 0.1 * (1 - Math.exp(-(elapsed - 1400) / 2800));
+            progress = Math.max(progress, target);
+            setVisual(progress);
+            raf = requestAnimationFrame(tick);
+            return;
+          }
+
+          // Ready! Finish gracefully with a ~720ms minimum beat on fast Wi-Fi, instant close on slow 4G
+          var minFillMs = reduced ? 120 : 720;
+          if (elapsed < minFillMs) {
+            var eased = 1 - Math.pow(1 - elapsed / minFillMs, 2.0);
+            progress = Math.max(progress, Math.min(0.99, eased));
+            setVisual(progress);
+            raf = requestAnimationFrame(tick);
+          } else if (progress < 1) {
+            progress = Math.min(1, progress + 0.12);
+            setVisual(progress);
+            raf = requestAnimationFrame(tick);
+          } else {
+            beginMorph();
+          }
+        }
+
+        window.__asthaLoaderReady = function () {
+          if (isReady) return;
+          isReady = true;
+          if (reduced) {
+            beginMorph();
+          }
+        };
+
+        // Escape key dismissal & fail-safe so a visitor is never trapped
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !opened) finishReveal();
+        });
+        setTimeout(function () {
+          if (!isReady) {
+            isReady = true;
+            beginMorph();
+          }
+        }, 7000);
+
+        if (reduced) {
+          setVisual(1);
+        } else {
+          raf = requestAnimationFrame(tick);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

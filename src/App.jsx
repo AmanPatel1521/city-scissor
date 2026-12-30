@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import { audioManager } from './utils/audioManager';
@@ -26,6 +26,13 @@ export default function App() {
   const [selectedServiceId, setSelectedServiceId] = useState('hc-creative-bob');
   const [selectedStylistId, setSelectedStylistId] = useState('any');
   const [isAudioActive, setIsAudioActive] = useState(true);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      window.__asthaLoaderReady?.();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const handleToggleAudio = () => {
     const nextState = !isAudioActive;
